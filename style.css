@@ -145,3 +145,56 @@ footer {
     border: 1px solid #334155;
 }
 
+.about-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.about-photo {
+    flex: 0 0 220px;
+}
+
+.about-photo img {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid #334155;
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text p:first-child {
+    margin-top: 0;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 20px;
+}
+
+.skill-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.skill-card h3 {
+    margin-top: 0;
+    color: #38bdf8;
+}
+
+@media (max-width: 700px) {
+    .about-container {
+        flex-direction: column;
+    }
+
+    .about-photo {
+        flex: auto;
+        max-width: 220px;
+    }
+}
