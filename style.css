@@ -300,6 +300,34 @@ header p {
     margin: 0 0 15px;
 }
 
+.project-status {
+    align-self: flex-start;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 5px;
+    margin-bottom: 12px;
+}
+
+.completed {
+    background: #14532d;
+    color: #86efac;
+}
+
+.in-development {
+    background: #713f12;
+    color: #fde68a;
+}
+
+.prototype {
+    background: #312e81;
+    color: #c7d2fe;
+}
+
+.archived {
+    background: #334155;
+    color: #cbd5e1;
+}
+
 
 /* ==================================================
    8. TECHNOLOGY TAGS
