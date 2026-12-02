@@ -144,6 +144,28 @@ header p {
     margin: 15px 0 0;
 }
 
+.header-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.header-links a {
+    padding: 10px 20px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.header-links a:hover {
+    background: var(--accent);
+    color: var(--bg-dark);
+    text-decoration: none;
+}
+
 
 /* ==================================================
    5. ABOUT ME
