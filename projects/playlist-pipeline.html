@@ -32,6 +32,9 @@
 
             <div class="tags">
                 <span>Python</span>
+                <span>Selenium</span>
+                <span>SQLite</span>
+                <span>CustomTkinter</span>
                 <span>Automation</span>
                 <span>Data Processing</span>
             </div>
@@ -39,31 +42,37 @@
 
         <section>
             <h2>Project Overview</h2>
-            <p>This project automates the extraction and organization of playlist metadata, reducing the need to manually transfer track information between applications. The project uses browser automation rather than depending on a dedicated service API.</p>
-            <p>I built a desktop workflow that takes user input, drives a browser-based export process, and parses the resulting metadata into a form suitable for downstream processing.</p>
+            <p>This project turns a Spotify playlist link into a structured, searchable local database of track metadata, replacing the manual work of copying track information between applications. It was built as the metadata-ingestion stage for a local audio library: each track's Spotify ID, title, artist, album, release year, duration, and ISRC code is stored for later processing.</p>
+            <p>The project uses browser automation rather than a dedicated service API. A desktop application takes a playlist URL, drives a third-party export page in a stealth browser, then parses the downloaded CSV and logs every track to SQLite, skipping tracks that are already stored. It was also a deliberate learning project for the factory pattern, SQLite, and structuring a Python application across separate modules.</p>
         </section>
         <section>
             <h2>Technical Implementation</h2>
             <h3>Desktop Interface</h3>
-            <p>The CustomTkinter interface collects a playlist URL, name, source, and browser selection. It presents the automation workflow without requiring users to execute individual commands.</p>
+            <p>A CustomTkinter window collects the playlist URL, validates it before anything runs, and shows live progress in a status log with an animated progress bar. The input and button are locked while a job runs, so a second extraction cannot be started mid-run. The app follows the system light/dark theme.</p>
 
             <h3>Browser Automation</h3>
-            <p>Selenium drives the browser-based playlist export workflow. A browser factory separates browser selection from the processing logic, allowing different supported browsers to be selected through the interface.</p>
+            <p>Selenium, through SeleniumBase's undetected mode, drives the export page: it submits the playlist, waits for the results, and triggers the CSV export. A browser factory isolates all browser configuration (stealth mode, headless operation, window size, download location) in one class, so the scraping logic simply asks for a ready-to-use browser and never deals with setup details.</p>
 
             <h3>Metadata Processing</h3>
-            <p>The exported CSV is renamed and parsed to extract track titles and artist names. The resulting structured records can be passed to later processing stages.</p>
+            <p>The exported CSV is validated for the expected columns, then each row is cleaned and converted: the release year is taken from the album date, durations such as <code>3:45</code> or <code>1:02:03</code> are converted to seconds, and rows missing a track ID or title are counted and skipped rather than stored. Every export is saved with a timestamped filename so separate runs can never overwrite or be confused with each other.</p>
+
+            <h3>Storage</h3>
+            <p>Records are written to a local SQLite database keyed on the Spotify track ID, so a track that appears in several playlists is stored once. Inserts for a whole playlist happen in a single transaction, and duplicates are skipped explicitly. The run summary reports how many tracks were added, how many were duplicates, and how many rows were invalid.</p>
 
             <h3>Responsiveness and Logging</h3>
-            <p>Background threading is used to separate long-running operations from the interface, and GUI updates are scheduled through the interface event loop.</p>
+            <p>The pipeline runs on a background thread so the window stays responsive during long browser operations. Because GUI widgets may only be touched from the main thread, log messages from the worker are handed to the interface through the event loop. Failures are reported in the log, and a screenshot of the browser is saved when the automation step breaks, which makes timing and page-layout problems much easier to diagnose.</p>
         </section>
         <section>
             <h2>Challenges &amp; Solutions</h2>
-            <p>Browser automation must account for different browser environments, asynchronous page loading, and the timing of generated files. Separating browser creation and data processing makes the workflow easier to maintain.</p>
-            <p>The application was designed around a no-API constraint, so the workflow depends on the availability and behavior of the browser-based export process.</p>
+            <p><strong>Timing.</strong> The export button appears on the page before the playlist data has finished loading, so an immediate click produced no download. The automation now allows the results to load and retries the export click if no file arrives, instead of relying on a single fixed delay.</p>
+            <p><strong>Picking up the wrong file.</strong> An early version waited for any CSV to appear in the system Downloads folder, so a leftover export from an earlier run could be imported in place of the requested playlist. The fix was to record which files already exist before clicking export and accept only a file that is new since then.</p>
+            <p><strong>Silent data loss.</strong> SQLite's <code>INSERT OR IGNORE</code> also ignores rows that fail a NOT NULL constraint, so a track with an unparsed duration was logged as a "duplicate" and quietly dropped. Switching to a conflict clause that only skips true duplicates, and parsing durations of every length, made failures visible.</p>
+            <p><strong>Environment quirks.</strong> Chrome ignores a requested download folder in incognito mode, which had forced a keyboard-automation workaround to dismiss save prompts. Removing incognito mode lets downloads go straight to the project folder, with the keypress kept only as a last-resort fallback.</p>
+            <p>The application was designed around a no-API constraint, so it depends on the availability and layout of the third-party export page. If that page changes, the element selectors in the scraper must be updated.</p>
         </section>
         <section>
             <h2>Testing &amp; Results</h2>
-            <p>Useful validation includes checking that a playlist export produces the expected CSV, that track titles and artists are parsed correctly, and that the interface remains responsive during processing. No recorded throughput or coverage figure is available here.</p>
+            <p>The pipeline was run end to end on a 28-track playlist: all 28 tracks were exported, parsed, and stored with their titles, artists, albums, years, durations, and ISRC codes, and the first and last tracks matched the playlist order. Supporting checks covered duration parsing (including hour-long tracks), CSV handling with missing or blank fields, duplicate skipping on a repeated run, and ignoring stale CSV files left over from earlier exports. No throughput or coverage figures were recorded.</p>
         </section>
         <section>
             <h2>Project Gallery</h2>
