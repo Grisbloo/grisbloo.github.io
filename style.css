@@ -83,6 +83,74 @@ section {
     scroll-margin-top: 90px;
 }
 
+/* ==================================================
+   TEMPORARY CONSTRUCTION BANNER
+   ================================================== */
+
+.construction-banner {
+    overflow: hidden;
+    background: #fbbf24;
+    color: #18181b;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 8px 0;
+
+    border-top: 6px solid;
+    border-bottom: 6px solid;
+    border-image: repeating-linear-gradient(
+        45deg,
+        #18181b 0 10px,
+        #fbbf24 10px 20px
+    ) 6;
+}
+
+.construction-scroll {
+    display: flex;
+    width: max-content;
+    animation: construction-scroll 20s linear infinite;
+}
+
+.construction-scroll span {
+    display: block;
+    min-width: 100vw;
+    padding: 0 30px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+@keyframes construction-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.construction-banner:hover .construction-scroll,
+.construction-banner:focus-within .construction-scroll {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .construction-scroll {
+        animation: none;
+        width: 100%;
+    }
+
+    .construction-scroll span {
+        min-width: 0;
+        width: 100%;
+        white-space: normal;
+    }
+
+    .construction-scroll span[aria-hidden="true"] {
+        display: none;
+    }
+}
 
 /* ==================================================
    3. NAVIGATION
