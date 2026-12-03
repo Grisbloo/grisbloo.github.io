@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tiny Toys Toolbox | One-life obstacle avoidance game - Victor Runyan's engineering portfolio.">
+    <title>Cubic Survival | Engineering Portfolio</title>
+    <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+    <nav aria-label="Project navigation">
+        <a href="../../index.html">← Back to Portfolio</a>
+        <a href="../../index.html#tinytoys">Tiny Toys Toolbox</a>
+        <a href="../../index.html#contact">Contact</a>
+    </nav>
+
+    <header>
+        <h1>Cubic Survival</h1>
+        <p>Tiny Toys Toolbox | One-life obstacle avoidance game</p>
+    </header>
+
+    <main>
+        <section aria-label="Project demonstration and technologies">
+            <span class="project-status completed">Completed</span>
+            <figure>
+                <img class="project-media" src="../../assets/gifs/cubic-survival.gif"
+                     alt="Cubic Survival project demonstration"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="media-placeholder" style="display: none;">Project demonstration coming soon</div>
+                <figcaption>Cubic Survival — project demonstration.</figcaption>
+            </figure>
+
+            <div class="tags">
+                <span>Godot</span>
+                <span>GDScript</span>
+                <span>Obstacles</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>Project Overview</h2>
+            <p>Cubic Survival is a small Godot game built around a straightforward survival challenge: avoid fast-moving red bars for as long as possible. The player has one life, and dying requires restarting the executable.</p>
+            <p>It is part of the Tiny Toys Toolbox collection, which contains smaller independent projects and experiments.</p>
+        </section>
+        <section>
+            <h2>Technical Implementation</h2>
+            <h3>Core Gameplay</h3>
+            <p>The game centers on moving around obstacles and avoiding contact with the fast-moving red bars.</p>
+
+            <h3>Failure Condition</h3>
+            <p>The player has a single life. A collision that ends the run requires the executable to be restarted before another attempt.</p>
+        </section>
+        <section>
+            <h2>Design Considerations</h2>
+            <p>The main design considerations for this type of prototype are making moving hazards readable and ensuring that the one-life failure rule is clear to the player. The specific development issues and their fixes have not yet been documented.</p>
+        </section>
+        <section>
+            <h2>Testing &amp; Results</h2>
+            <p>The project is listed as completed. Its essential validation scenarios are that the player can avoid obstacles, contact with a hazard ends the run, and restarting the executable allows another attempt. No formal test record is provided.</p>
+        </section>
+        <section>
+            <h2>Project Gallery</h2>
+            <div class="gallery">
+                <!-- Add additional screenshots here when they are available.
+                     Example (update the filename to match the uploaded image):
+                     <figure>
+                         <img src="../../assets/images/cubic-survival-detail.png" alt="Detailed project screenshot" loading="lazy">
+                         <figcaption>Describe what this screenshot demonstrates.</figcaption>
+                     </figure>
+                -->
+            </div>
+            <p class="section-description">A gameplay capture showing the player and the moving red-bar obstacles would illustrate the core mechanic.</p>
+        </section>
+        <section>
+            <h2>Source Code</h2>
+            <div class="contact-links">
+                <a href="https://github.com/Grisbloo/TinyToys" target="_blank" rel="noopener noreferrer">View Tiny Toys Repository ↗</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Engineering Portfolio | 2026</p>
+    </footer>
+</body>
+</html>

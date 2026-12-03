@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tiny Toys Toolbox | Sequential interaction puzzle - Victor Runyan's engineering portfolio.">
+    <title>Jungle Puzzle | Engineering Portfolio</title>
+    <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+    <nav aria-label="Project navigation">
+        <a href="../../index.html">← Back to Portfolio</a>
+        <a href="../../index.html#tinytoys">Tiny Toys Toolbox</a>
+        <a href="../../index.html#contact">Contact</a>
+    </nav>
+
+    <header>
+        <h1>Jungle Puzzle</h1>
+        <p>Tiny Toys Toolbox | Sequential interaction puzzle</p>
+    </header>
+
+    <main>
+        <section aria-label="Project demonstration and technologies">
+            <span class="project-status completed">Completed</span>
+            <figure>
+                <img class="project-media" src="../../assets/gifs/jungle-puzzle.gif"
+                     alt="Jungle Puzzle project demonstration"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="media-placeholder" style="display: none;">Project demonstration coming soon</div>
+                <figcaption>Jungle Puzzle — project demonstration.</figcaption>
+            </figure>
+
+            <div class="tags">
+                <span>Godot</span>
+                <span>GDScript</span>
+                <span>Puzzle Logic</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>Project Overview</h2>
+            <p>Jungle Puzzle is a small Godot game based on a sequential interaction challenge. The player must activate seven pressure plates in the correct order to open a door.</p>
+            <p>The project explores a compact puzzle mechanic in which multiple interactions contribute to a single progression condition.</p>
+        </section>
+        <section>
+            <h2>Technical Implementation</h2>
+            <h3>Pressure Plate Interactions</h3>
+            <p>Seven pressure plates serve as the interactive elements that the player uses to solve the puzzle.</p>
+
+            <h3>Sequence Logic</h3>
+            <p>The puzzle checks the order in which the plates are activated. The door is tied to successful completion of the required sequence.</p>
+
+            <h3>Progression Condition</h3>
+            <p>Opening the door is the reward for solving the sequence and provides a clear completion condition for the puzzle.</p>
+        </section>
+        <section>
+            <h2>Design Considerations</h2>
+            <p>The important design considerations are tracking the order of interactions and preventing an incomplete or incorrect sequence from satisfying the door-opening condition. The exact script structure and specific debugging history are not documented here.</p>
+        </section>
+        <section>
+            <h2>Testing &amp; Results</h2>
+            <p>The project is listed as completed. Appropriate validation includes trying the correct seven-plate sequence, incomplete sequences, and incorrect orders. A recorded test matrix is not available.</p>
+        </section>
+        <section>
+            <h2>Project Gallery</h2>
+            <div class="gallery">
+                <!-- Add additional screenshots here when they are available.
+                     Example (update the filename to match the uploaded image):
+                     <figure>
+                         <img src="../../assets/images/jungle-puzzle-detail.png" alt="Detailed project screenshot" loading="lazy">
+                         <figcaption>Describe what this screenshot demonstrates.</figcaption>
+                     </figure>
+                -->
+            </div>
+            <p class="section-description">A screenshot of the pressure plates and a demonstration of the door opening would communicate the puzzle mechanic.</p>
+        </section>
+        <section>
+            <h2>Source Code</h2>
+            <div class="contact-links">
+                <a href="https://github.com/Grisbloo/TinyToys" target="_blank" rel="noopener noreferrer">View Tiny Toys Repository ↗</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Engineering Portfolio | 2026</p>
+    </footer>
+</body>
+</html>
