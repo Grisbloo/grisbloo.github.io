@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Python desktop automation and structured data processing - Victor Runyan's engineering portfolio.">
+    <title>Playlist Metadata Pipeline | Engineering Portfolio</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav aria-label="Project navigation">
+        <a href="../index.html">← Back to Portfolio</a>
+        <a href="../index.html#software">Software Engineering</a>
+        <a href="../index.html#contact">Contact</a>
+    </nav>
+
+    <header>
+        <h1>Playlist Metadata Pipeline</h1>
+        <p>Python desktop automation and structured data processing</p>
+    </header>
+
+    <main>
+        <section aria-label="Project demonstration and technologies">
+            <span class="project-status completed">Completed</span>
+            <figure>
+                <img class="project-media" src="../assets/images/playlist-pipeline.png"
+                     alt="Playlist Metadata Pipeline project demonstration"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="media-placeholder" style="display: none;">Project demonstration coming soon</div>
+                <figcaption>Playlist Metadata Pipeline — project demonstration.</figcaption>
+            </figure>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>Automation</span>
+                <span>Data Processing</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>Project Overview</h2>
+            <p>This project automates the extraction and organization of playlist metadata, reducing the need to manually transfer track information between applications. The project uses browser automation rather than depending on a dedicated service API.</p>
+            <p>I built a desktop workflow that takes user input, drives a browser-based export process, and parses the resulting metadata into a form suitable for downstream processing.</p>
+        </section>
+        <section>
+            <h2>Technical Implementation</h2>
+            <h3>Desktop Interface</h3>
+            <p>The CustomTkinter interface collects a playlist URL, name, source, and browser selection. It presents the automation workflow without requiring users to execute individual commands.</p>
+
+            <h3>Browser Automation</h3>
+            <p>Selenium drives the browser-based playlist export workflow. A browser factory separates browser selection from the processing logic, allowing different supported browsers to be selected through the interface.</p>
+
+            <h3>Metadata Processing</h3>
+            <p>The exported CSV is renamed and parsed to extract track titles and artist names. The resulting structured records can be passed to later processing stages.</p>
+
+            <h3>Responsiveness and Logging</h3>
+            <p>Background threading is used to separate long-running operations from the interface, and GUI updates are scheduled through the interface event loop.</p>
+        </section>
+        <section>
+            <h2>Challenges &amp; Solutions</h2>
+            <p>Browser automation must account for different browser environments, asynchronous page loading, and the timing of generated files. Separating browser creation and data processing makes the workflow easier to maintain.</p>
+            <p>The application was designed around a no-API constraint, so the workflow depends on the availability and behavior of the browser-based export process.</p>
+        </section>
+        <section>
+            <h2>Testing &amp; Results</h2>
+            <p>Useful validation includes checking that a playlist export produces the expected CSV, that track titles and artists are parsed correctly, and that the interface remains responsive during processing. No recorded throughput or coverage figure is available here.</p>
+        </section>
+        <section>
+            <h2>Project Gallery</h2>
+            <div class="gallery">
+                <!-- Add additional screenshots here when they are available.
+                     Example (update the filename to match the uploaded image):
+                     <figure>
+                         <img src="../assets/images/playlist-pipeline-detail.png" alt="Detailed project screenshot" loading="lazy">
+                         <figcaption>Describe what this screenshot demonstrates.</figcaption>
+                     </figure>
+                -->
+            </div>
+            <p class="section-description">A screenshot of the desktop interface or a sanitized example of the resulting metadata would help explain the workflow.</p>
+        </section>
+        <section>
+            <h2>Source Code</h2>
+            <div class="contact-links">
+                <a href="https://github.com/Grisbloo/PlaylistMetadataPipeline" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Engineering Portfolio | 2026</p>
+    </footer>
+</body>
+</html>

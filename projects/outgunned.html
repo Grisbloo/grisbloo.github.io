@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Unity vehicle simulation and modular game systems - Victor Runyan's engineering portfolio.">
+    <title>OutGunned | Engineering Portfolio</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav aria-label="Project navigation">
+        <a href="../index.html">← Back to Portfolio</a>
+        <a href="../index.html#games">Games &amp; Simulations</a>
+        <a href="../index.html#contact">Contact</a>
+    </nav>
+
+    <header>
+        <h1>OutGunned</h1>
+        <p>Unity vehicle simulation and modular game systems</p>
+    </header>
+
+    <main>
+        <section aria-label="Project demonstration and technologies">
+            <span class="project-status delayed">Delayed</span>
+            <figure>
+                <img class="project-media" src="../assets/gifs/outgunned.gif"
+                     alt="OutGunned project demonstration"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="media-placeholder" style="display: none;">Project demonstration coming soon</div>
+                <figcaption>OutGunned — project demonstration.</figcaption>
+            </figure>
+
+            <div class="tags">
+                <span>Unity</span>
+                <span>C#</span>
+                <span>Physics</span>
+                <span>JSON</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>Project Overview</h2>
+            <p>OutGunned is an independent Unity project exploring tracked-vehicle movement, physical interaction, and modular vehicle systems in a game environment. The project emphasizes engineering the underlying mechanics rather than relying solely on built-in movement behavior.</p>
+            <p>I developed and iterated on the vehicle control systems, configuration architecture, and a dedicated in-game testing environment. Development is currently delayed, as indicated on the portfolio homepage.</p>
+        </section>
+        <section>
+            <h2>Technical Implementation</h2>
+            <h3>Vehicle Movement</h3>
+            <p>The vehicle controller models differential track movement and uses Unity physics to represent the movement of tracked vehicles. Independent track behavior and ground interaction are central to the driving experience.</p>
+
+            <h3>Physics and Collision Handling</h3>
+            <p>The project explores different Unity physics queries and contact behavior, including raycast and spherecast approaches. Iteration focused on reducing visible movement jitter and improving consistency.</p>
+
+            <h3>Data-Driven Configuration</h3>
+            <p>JSON-based definitions separate configurable vehicle and game-item data from the C# behavior that consumes it. This supports iteration without hard-coding every configuration into the controller.</p>
+
+            <h3>Testing Environment</h3>
+            <p>A dedicated Unity test scene provides a repeatable space for exercising movement and other gameplay systems under controlled conditions.</p>
+        </section>
+        <section>
+            <h2>Challenges &amp; Solutions</h2>
+            <p>One technical challenge was inconsistent vehicle movement and visible jitter. Investigating contact behavior and physics update interactions helped narrow the problem to the movement implementation rather than the visual model alone.</p>
+            <p>Keeping vehicle behavior modular was another priority, since changing a single configuration should not require rewriting unrelated systems.</p>
+        </section>
+        <section>
+            <h2>Testing &amp; Results</h2>
+            <p>The project was exercised in a dedicated test scene to compare movement behavior and observe physics issues during iteration. Improvements were assessed visually and through repeatable in-game scenarios; no quantitative performance benchmark is claimed.</p>
+        </section>
+        <section>
+            <h2>Future Development</h2>
+            <p>Resume development and continue refining suspension, vehicle behavior, and the overall gameplay experience.</p>
+        </section>
+        <section>
+            <h2>Project Gallery</h2>
+            <div class="gallery">
+                <!-- Add additional screenshots here when they are available.
+                     Example (update the filename to match the uploaded image):
+                     <figure>
+                         <img src="../assets/images/outgunned-detail.png" alt="Detailed project screenshot" loading="lazy">
+                         <figcaption>Describe what this screenshot demonstrates.</figcaption>
+                     </figure>
+                -->
+            </div>
+            <p class="section-description">Vehicle movement, the Unity test scene, and examples of data-driven configuration are useful gallery subjects.</p>
+        </section>
+        <section>
+            <h2>Source Code</h2>
+            <div class="contact-links">
+                <a href="https://github.com/Grisbloo/OutGunnedShowcase" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Engineering Portfolio | 2026</p>
+    </footer>
+</body>
+</html>

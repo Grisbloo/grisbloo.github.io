@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Faculty observation and evaluation management | University capstone - Victor Runyan's engineering portfolio.">
+    <title>Assessment Helper | Engineering Portfolio</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav aria-label="Project navigation">
+        <a href="../index.html">← Back to Portfolio</a>
+        <a href="../index.html#software">Software Engineering</a>
+        <a href="../index.html#contact">Contact</a>
+    </nav>
+
+    <header>
+        <h1>Assessment Helper</h1>
+        <p>Faculty observation and evaluation management | University capstone</p>
+    </header>
+
+    <main>
+        <section aria-label="Project demonstration and technologies">
+            <span class="project-status in-development">In Development</span>
+            <figure>
+                <img class="project-media" src="../assets/gifs/assessment-helper.gif"
+                     alt="Assessment Helper project demonstration"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="media-placeholder" style="display: none;">Project demonstration coming soon</div>
+                <figcaption>Assessment Helper — project demonstration.</figcaption>
+            </figure>
+
+            <div class="tags">
+                <span>PostgreSQL</span>
+                <span>Database Design</span>
+                <span>Full Stack</span>
+                <span>Team Leadership</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>Project Overview</h2>
+            <p>Assessment Helper is a university web application designed to coordinate faculty teaching observations and evaluations. The goal is to replace fragmented scheduling and tracking processes with a centralized workflow for faculty members and assessment coordinators.</p>
+            <p>I contributed to the database design and development as a member of the database team, and later took on team leadership responsibilities. My work focused on organizing the data needed to support the observation lifecycle and coordinating the project across development teams.</p>
+        </section>
+        <section>
+            <h2>Technical Implementation</h2>
+            <h3>Application Architecture</h3>
+            <p>The project uses a three-tier architecture with a React and TypeScript frontend, a Python/FastAPI backend, and a PostgreSQL database. This separates the user interface, application logic, and persistent data.</p>
+
+            <h3>Relational Database Design</h3>
+            <p>The database models departments, academic terms, professors, courses, teaching assignments, evaluation cycles, observation templates, signups, observer requests, observations, and survey responses. These relationships connect academic information with the evaluation workflow.</p>
+
+            <h3>Evaluation Workflow</h3>
+            <p>The requirements include configurable evaluation cycles, observer selection and confirmation, observation deadlines, feedback surveys, and administrative reporting. The design accounts for different observation frequencies and role-specific access.</p>
+
+            <h3>Team Coordination</h3>
+            <p>As a team lead, I helped coordinate frontend, backend, and database responsibilities, resolve inconsistencies between components, and prepare project deliverables.</p>
+        </section>
+        <section>
+            <h2>Challenges &amp; Solutions</h2>
+            <p>One of the central design challenges was translating university evaluation policies into a relational data model while keeping the workflow flexible enough to accommodate different faculty roles and evaluation cycles.</p>
+            <p>Another challenge was maintaining agreement between the database schema, backend interfaces, and frontend expectations as the project evolved.</p>
+        </section>
+        <section>
+            <h2>Testing &amp; Results</h2>
+            <p>Validation focused on the consistency of database relationships and the end-to-end observation workflow, including signups, requests, confirmations, and feedback. These are the principal workflow areas to verify; a final test count or coverage figure is not available here.</p>
+        </section>
+        <section>
+            <h2>Future Development</h2>
+            <p>Complete remaining integration work, document the final schema and workflow, and record the final validation results.</p>
+        </section>
+        <section>
+            <h2>Project Gallery</h2>
+            <div class="gallery">
+                <!-- Add additional screenshots here when they are available.
+                     Example (update the filename to match the uploaded image):
+                     <figure>
+                         <img src="../assets/images/assessment-helper-detail.png" alt="Detailed project screenshot" loading="lazy">
+                         <figcaption>Describe what this screenshot demonstrates.</figcaption>
+                     </figure>
+                -->
+            </div>
+            <p class="section-description">A screenshot of the observation dashboard or a database relationship diagram would illustrate the workflow and data architecture.</p>
+        </section>
+        <section>
+            <h2>Source Code</h2>
+            <div class="contact-links">
+                <a href="https://github.com/CapstoneUTDTeam2/AssessmentHelperCapstone" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Engineering Portfolio | 2026</p>
+    </footer>
+</body>
+</html>

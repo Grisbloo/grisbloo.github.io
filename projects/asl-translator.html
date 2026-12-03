@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Real-time computer vision and temporal gesture recognition - Victor Runyan's engineering portfolio.">
+    <title>American Sign Language Translator | Engineering Portfolio</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav aria-label="Project navigation">
+        <a href="../index.html">← Back to Portfolio</a>
+        <a href="../index.html#software">Software Engineering</a>
+        <a href="../index.html#contact">Contact</a>
+    </nav>
+
+    <header>
+        <h1>American Sign Language Translator</h1>
+        <p>Real-time computer vision and temporal gesture recognition</p>
+    </header>
+
+    <main>
+        <section aria-label="Project demonstration and technologies">
+            <span class="project-status in-development">In Development</span>
+            <figure>
+                <img class="project-media" src="../assets/gifs/asl-translator.gif"
+                     alt="American Sign Language Translator project demonstration"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="media-placeholder" style="display: none;">Project demonstration coming soon</div>
+                <figcaption>American Sign Language Translator — project demonstration.</figcaption>
+            </figure>
+
+            <div class="tags">
+                <span>Python</span>
+                <span>LSTM</span>
+                <span>MediaPipe</span>
+                <span>YOLO</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>Project Overview</h2>
+            <p>This project explores recognizing American Sign Language letters from camera input using computer vision and machine learning. The objective is to turn visual hand movement into letter predictions, rather than requiring a user to enter text manually.</p>
+            <p>I developed the recognition pipeline to combine hand detection, landmark extraction, and sequence classification. It is an ongoing project, and full continuous-language translation is a broader goal rather than an established capability.</p>
+        </section>
+        <section>
+            <h2>Technical Implementation</h2>
+            <h3>Hand Detection and Preprocessing</h3>
+            <p>YOLO is used to locate the hand region, while MediaPipe extracts 21 hand landmarks. These landmarks provide structured positional information for the recognition model.</p>
+
+            <h3>Temporal Classification</h3>
+            <p>An LSTM processes sequences of 16 frames, allowing the model to use changes in hand position over time rather than relying exclusively on a single image. This is particularly relevant for letters such as J and Z that involve movement.</p>
+
+            <h3>Real-Time Inference</h3>
+            <p>The pipeline connects image capture, hand detection, landmark extraction, and model inference in a single processing flow. The resulting prediction and confidence can be displayed during a live demonstration.</p>
+        </section>
+        <section>
+            <h2>Challenges &amp; Solutions</h2>
+            <p>A static image classifier cannot reliably describe gestures that depend on motion. Introducing a temporal sequence allows the recognition system to represent those changes across multiple frames.</p>
+            <p>Another challenge is keeping the preprocessing and inference stages consistent while handling variations in hand position and visibility.</p>
+        </section>
+        <section>
+            <h2>Testing &amp; Results</h2>
+            <p>Live demonstrations were used to inspect the model predictions and confidence values. In earlier testing, individual predictions were observed around 90–95% confidence. This is model confidence, not a measured overall accuracy rate.</p>
+            <p>A more complete evaluation would report performance on a held-out dataset, per-letter accuracy, and confusion between visually similar letters.</p>
+        </section>
+        <section>
+            <h2>Future Development</h2>
+            <p>Improve robustness under varied camera conditions and continue work on combining individual letter predictions into words.</p>
+        </section>
+        <section>
+            <h2>Project Gallery</h2>
+            <div class="gallery">
+                <!-- Add additional screenshots here when they are available.
+                     Example (update the filename to match the uploaded image):
+                     <figure>
+                         <img src="../assets/images/asl-translator-detail.png" alt="Detailed project screenshot" loading="lazy">
+                         <figcaption>Describe what this screenshot demonstrates.</figcaption>
+                     </figure>
+                -->
+            </div>
+            <p class="section-description">A live camera screenshot with landmarks and prediction output would demonstrate the recognition pipeline.</p>
+        </section>
+        <section>
+            <h2>Source Code</h2>
+            <div class="contact-links">
+                <a href="https://github.com/Grisbloo/AmericanSignLanguageTranslator" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Engineering Portfolio | 2026</p>
+    </footer>
+</body>
+</html>

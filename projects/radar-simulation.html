@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Signal filtering and moving-object tracking in Godot - Victor Runyan's engineering portfolio.">
+    <title>Radar Simulation | Engineering Portfolio</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav aria-label="Project navigation">
+        <a href="../index.html">← Back to Portfolio</a>
+        <a href="../index.html#games">Games &amp; Simulations</a>
+        <a href="../index.html#contact">Contact</a>
+    </nav>
+
+    <header>
+        <h1>Radar Simulation</h1>
+        <p>Signal filtering and moving-object tracking in Godot</p>
+    </header>
+
+    <main>
+        <section aria-label="Project demonstration and technologies">
+            <span class="project-status in-development">In Development</span>
+            <figure>
+                <img class="project-media" src="../assets/gifs/radar-simulation.gif"
+                     alt="Radar Simulation project demonstration"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="media-placeholder" style="display: none;">Project demonstration coming soon</div>
+                <figcaption>Radar Simulation — project demonstration.</figcaption>
+            </figure>
+
+            <div class="tags">
+                <span>Godot</span>
+                <span>GDScript</span>
+                <span>Signal Filtering</span>
+                <span>Simulation</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>Project Overview</h2>
+            <p>This experimental Godot simulation explores how noisy observations affect estimates of moving-object positions. The project provides a controlled environment for comparing raw measurements with filtered tracking estimates.</p>
+            <p>The main engineering interest is evaluating how measurement uncertainty, motion profiles, and filter parameters influence tracking error.</p>
+        </section>
+        <section>
+            <h2>Technical Implementation</h2>
+            <h3>Motion Profiles</h3>
+            <p>The simulation includes constant-velocity, sinusoidal, random-acceleration, and chaotic motion profiles. These allow tracking behavior to be examined under different movement patterns.</p>
+
+            <h3>Measurement Simulation</h3>
+            <p>Observations are sampled at a configurable interval and include simulated measurement error. The measured position can be compared with the known simulated position.</p>
+
+            <h3>Filtering and Evaluation</h3>
+            <p>Raw measurements, alpha filtering, and alpha-beta filtering are compared in the same simulation environment. Root mean square error (RMSE) provides a quantitative way to compare position estimates with simulated ground truth.</p>
+        </section>
+        <section>
+            <h2>Challenges &amp; Solutions</h2>
+            <p>Smoothing measurement noise can introduce lag when the observed object changes its motion. A filter therefore needs to be evaluated against more than one movement profile.</p>
+            <p>A particular test showed that the alpha-beta filter performed worse than raw measurements. Rather than treating the filtered output as automatically better, this result identifies a need for additional evaluation.</p>
+        </section>
+        <section>
+            <h2>Testing &amp; Results</h2>
+            <p>One recorded comparison used 599 samples. Raw measurements produced an RMSE of 1.199, while the alpha-beta estimate produced an RMSE of 1.430 in simulation units. The lower raw-measurement error means the filter did not improve that particular run.</p>
+            <p>These are preliminary results from one recorded configuration, not a general conclusion about the relative performance of filtering methods.</p>
+        </section>
+        <section>
+            <h2>Future Development</h2>
+            <p>Expand comparative tests across motion profiles and refine the visualization and error reporting.</p>
+        </section>
+        <section>
+            <h2>Project Gallery</h2>
+            <div class="gallery">
+                <!-- Add additional screenshots here when they are available.
+                     Example (update the filename to match the uploaded image):
+                     <figure>
+                         <img src="../assets/images/radar-simulation-detail.png" alt="Detailed project screenshot" loading="lazy">
+                         <figcaption>Describe what this screenshot demonstrates.</figcaption>
+                     </figure>
+                -->
+            </div>
+            <p class="section-description">A visualization of measured and estimated positions or a chart comparing tracking errors would demonstrate the experiment.</p>
+        </section>
+        <section>
+            <h2>Source Code</h2>
+            <div class="contact-links">
+                <a href="https://github.com/Grisbloo/TinyToys" target="_blank" rel="noopener noreferrer">View Tiny Toys Repository ↗</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Engineering Portfolio | 2026</p>
+    </footer>
+</body>
+</html>

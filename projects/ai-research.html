@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Agentic evaluations | Automated testing and failure analysis - Victor Runyan's engineering portfolio.">
+    <title>AI Coding Agent Research | Engineering Portfolio</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav aria-label="Project navigation">
+        <a href="../index.html">← Back to Portfolio</a>
+        <a href="../index.html#software">Software Engineering</a>
+        <a href="../index.html#contact">Contact</a>
+    </nav>
+
+    <header>
+        <h1>AI Coding Agent Research</h1>
+        <p>Agentic evaluations | Automated testing and failure analysis</p>
+    </header>
+
+    <main>
+        <section aria-label="Project demonstration and technologies">
+            <span class="project-status archived">Archived</span>
+            <figure>
+                <img class="project-media" src="../assets/images/ai-research.png"
+                     alt="AI Coding Agent Research project demonstration"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="media-placeholder" style="display: none;">Project demonstration coming soon</div>
+                <figcaption>AI Coding Agent Research — project demonstration.</figcaption>
+            </figure>
+
+            <div class="tags">
+                <span>TypeScript</span>
+                <span>Software Testing</span>
+                <span>Node.js</span>
+            </div>
+        </section>
+
+        <section>
+            <h2>Project Overview</h2>
+            <p>This academic research project examined the reliability of AI coding-agent software through automated test execution and failure analysis. The work centered on investigating existing software rather than training a new language model.</p>
+            <p>My contribution involved setting up the development environment, running test suites, investigating failures, and documenting the results for the research effort.</p>
+        </section>
+        <section>
+            <h2>Technical Implementation</h2>
+            <h3>Reproducible Environment</h3>
+            <p>The Gemini CLI evaluation was conducted in WSL2 Ubuntu with Node.js and npm. The repository revision was recorded as a7bf415f to make the results traceable to a specific source state.</p>
+
+            <h3>Automated Test Execution</h3>
+            <p>I ran snapshot and CLI test suites and examined their reports to distinguish test failures from environment and configuration problems.</p>
+
+            <h3>Failure Investigation</h3>
+            <p>The observed failures included untrusted-workspace errors and KeychainService-related tests involving availability, telemetry, fallback behavior, validation, and caching. These findings provided specific areas for further investigation.</p>
+        </section>
+        <section>
+            <h2>Challenges &amp; Solutions</h2>
+            <p>Large test suites generate substantial output, making it important to isolate failing cases and record the environment and repository revision before drawing conclusions.</p>
+            <p>Failures involving workspace trust or keychain services can depend on environmental conditions. A failing test does not by itself establish a defect in the underlying language model.</p>
+        </section>
+        <section>
+            <h2>Testing &amp; Results</h2>
+            <p>In the recorded Gemini CLI snapshot run, all 4 test files passed, with 75 of 76 individual tests passing. The CLI run reported 478 passing files and 1 failing file, with 7,756 passing tests and 10 failing tests. These are recorded suite results, not an agent task-success score.</p>
+            <p>The project is archived in the portfolio; the results represent the recorded research run rather than a claim about current upstream software.</p>
+        </section>
+        <section>
+            <h2>Project Gallery</h2>
+            <div class="gallery">
+                <!-- Add additional screenshots here when they are available.
+                     Example (update the filename to match the uploaded image):
+                     <figure>
+                         <img src="../assets/images/ai-research-detail.png" alt="Detailed project screenshot" loading="lazy">
+                         <figcaption>Describe what this screenshot demonstrates.</figcaption>
+                     </figure>
+                -->
+            </div>
+            <p class="section-description">A terminal capture of the test summary or a sanitized failure-analysis report would be suitable supporting evidence.</p>
+        </section>
+        <section>
+            <h2>Research Materials</h2>
+            <p>No public repository or research report is linked for this project at present.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Engineering Portfolio | 2026</p>
+    </footer>
+</body>
+</html>
