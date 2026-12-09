@@ -1,1 +1,114 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Write | The Other Corner</title>
+    <link rel="stylesheet" href="poetry.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="index.html">← The Other Corner</a>
+        <a href="private.html">My Collection</a>
+        <a href="public.html">Public Collection</a>
+    </nav>
+
+    <header>
+        <span class="ornament">❦</span>
+        <h1>A Moment of Inspiration</h1>
+        <p class="subtitle">
+            Let the words fall where they may.
+        </p>
+    </header>
+
+    <main>
+
+        <form id="poem-form"
+              class="poetry-form editor-form"
+              hidden>
+
+            <label for="title">Title</label>
+
+            <input type="text"
+                   id="title"
+                   placeholder="Untitled"
+                   required>
+
+            <label for="written-on">Date Written</label>
+
+            <input type="date"
+                   id="written-on"
+                   required>
+
+            <label for="content">Your Words</label>
+
+            <textarea id="content"
+                      rows="16"
+                      placeholder="Whatever comes to mind..."
+                      required></textarea>
+
+            <p id="word-count" class="poem-date">
+                0 words
+            </p>
+
+            <label for="author-note">
+                Author's Note (Optional)
+            </label>
+
+            <textarea id="author-note"
+                      rows="5"
+                      placeholder="A little context, perhaps.">
+            </textarea>
+
+            <label for="visibility">
+                Where These Words Belong
+            </label>
+
+            <select id="visibility">
+                <option value="private" selected>
+                    Private — For my eyes only
+                </option>
+
+                <option value="public">
+                    Public — For wandering eyes
+                </option>
+
+                <option value="draft">
+                    Draft — Unfinished thoughts
+                </option>
+            </select>
+
+            <button type="submit" id="save-button">
+                Save Private Poem
+            </button>
+
+            <button type="button"
+                    id="delete-button"
+                    class="danger-button"
+                    hidden>
+                Delete Poem
+            </button>
+
+        </form>
+
+        <p id="status-message"
+           class="status-message"
+           role="status"></p>
+
+    </main>
+
+    <footer>
+        <p>The Other Corner · Author's Desk</p>
+    </footer>
+
+    <script type="module" src="js/editor.js"></script>
+
+</body>
+</html>
