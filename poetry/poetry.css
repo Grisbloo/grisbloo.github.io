@@ -310,3 +310,151 @@ footer p {
         transform: none;
     }
 }
+
+
+/* ==================================================
+   11. AUTHOR INTERFACE
+   ================================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+.poetry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.poetry-form label {
+    color: var(--accent);
+    font-size: 16px;
+    font-style: italic;
+    margin-top: 8px;
+}
+
+.poetry-form input,
+.poetry-form textarea,
+.poetry-form select {
+    width: 100%;
+    padding: 14px;
+
+    background: var(--background);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.8;
+
+    color-scheme: dark;
+}
+
+.poetry-form input:focus,
+.poetry-form textarea:focus,
+.poetry-form select:focus {
+    outline: 1px solid var(--accent);
+    border-color: var(--accent);
+}
+
+.poetry-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.poetry-form textarea#content {
+    font-size: 19px;
+    line-height: 2;
+}
+
+.poetry-form ::placeholder {
+    color: var(--muted);
+    font-style: italic;
+}
+
+button,
+.poetry-button {
+    display: inline-block;
+
+    padding: 12px 20px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 16px;
+    text-align: center;
+
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover,
+.poetry-button:hover {
+    background: var(--accent);
+    color: var(--background);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.poetry-form button[type="submit"] {
+    margin-top: 15px;
+    background: var(--accent);
+    color: var(--background);
+}
+
+.author-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 35px;
+    padding-bottom: 20px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.editor-form {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.status-message {
+    color: var(--accent);
+    font-style: italic;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.empty-collection {
+    color: var(--muted);
+    font-style: italic;
+    text-align: center;
+    padding: 30px 0;
+}
+
+.danger-button {
+    border-color: #854444;
+    color: #cf9999;
+}
+
+.danger-button:hover {
+    background: #713333;
+    color: #ffffff;
+}
+
+#word-count {
+    text-align: right;
+    margin: 0;
+}
+
