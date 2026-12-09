@@ -552,16 +552,17 @@ footer p {
     margin: 0;
 }
 
-.other-corner-link {
+footer a.other-corner-link {
     display: inline-block;
-    font-family: Georgia, serif;
+    font-family: Georgia, "Times New Roman", serif;
     font-size: 15px;
+    font-style: italic;
     letter-spacing: 1px;
     color: #a39b53;
     transition: color 0.3s ease;
 }
 
-.other-corner-link:hover {
+footer a.other-corner-link:hover {
     color: #e5dca3;
     text-decoration: none;
 }
