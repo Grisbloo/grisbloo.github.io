@@ -134,7 +134,7 @@ form.addEventListener("submit", async (event) => {
     const poem = {
         title: title.value.trim(),
         content: content.value,
-        author_note: note.value,
+        author_note: note.value.trim(),
         written_on: date.value,
         visibility: visibility.value
     };
