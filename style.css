@@ -555,16 +555,19 @@ footer p {
 footer a.other-corner-link {
     display: inline-block;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 15px;
+    font-size: 26px;
     font-style: italic;
-    letter-spacing: 1px;
-    color: #a39b53;
+    font-weight: normal;
+    letter-spacing: 0;
+    color: #d6c9a5;
+    margin-bottom: 8px;
     transition: color 0.3s ease;
 }
 
 footer a.other-corner-link:hover {
-    color: #e5dca3;
+    color: #fff1cf;
     text-decoration: none;
+    text-shadow: 0 0 12px rgba(214, 201, 165, 0.3);
 }
 
 
