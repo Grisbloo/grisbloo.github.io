@@ -171,17 +171,13 @@ form.addEventListener("submit", async (event) => {
 
         if (result.error) throw result.error;
 
-        poemId = result.data.id;
-
-        history.replaceState(
-            null,
-            "",
-            "write.html?id=" + encodeURIComponent(poemId)
-        );
-
-        deleteButton.hidden = false;
-
         status.textContent = "Your words have been saved.";
+
+        if (poem.visibility === "public") {
+            window.location.replace("public.html");
+        } else {
+            window.location.replace("private.html");
+        }
 
     } catch (error) {
         status.textContent =
