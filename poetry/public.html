@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Public Collection | The Other Corner</title>
     <link rel="stylesheet" href="poetry.css">
@@ -24,90 +24,59 @@
 
     <main>
 
-        <!-- POEM Example Format 
+        <div id="author-toolbar"
+             class="author-toolbar"
+             hidden>
 
-        <details class="poem">
+            <a href="write.html" class="poetry-button">
+                + Write a Poem
+            </a>
 
-            <summary>Title of Poem</summary>
-        
-            <p class="poem-date">December 2026</p>
-        
-            <div class="poem-content">First line
-            Second line
-            Third line
-            
-            Beginning of the second stanza
-            Another line.</div>
+            <a href="private.html" class="poetry-button">
+                Private Collection
+            </a>
 
-        <!-- Optional author's note 
+        </div>
 
-            <p class="author-note">
-                Context or thoughts about this poem.
-            </p>
-        
-        </details>
-
-        --> 
-        <!-- POEM 1 -->
-
-        <details class="poem">
-
-            <summary>Another Song and Dance</summary>
-
-            <p class="poem-date">12/8/2026</p>
-
-            <div class="poem-content">
-                I awake in my cold, alone bed
-                Another night, another day
-                Some wake with me, some never again
-                I clamber to get ready to go
-                To a show, another song and dance,
-                To return to my bed, tired and alone
-                Yet sleep I don't get, rather thoughts
-                Of being alone.
-            </div>
-
-            <!-- Optional author's note -->
-
-            <p class="author-note">
-                After reading Keanu Reeve's poem about opening poem in Ode to Happiness, I crazy enough felt inspired to write some myself, kind of in the same vein as Keanu. This one is more about
-                sadness expressed through loneliness, compared to his which is sadness through absurdity.
-            </p>
-
-        </details>
-
-         <!-- POEM 2 -->
-
-        <details class="poem">
-
-            <summary>Filth (WIP)</summary>
-
-            <p class="poem-date">12/8/2026</p>
-
-            <div class="poem-content">
-                A cold shower. A hot bath.
-                Yet here I am unclean.
-                The soap. The shampoo.
-                Dirty.
-                The water. The air.
-                Filthy.
-                Yet I exist in it.
-            </div>
-
-            <!-- Optional author's note -->
-
-            <p class="author-note">
-                After reading Keanu Reeve's poem about opening poem in Ode to Happiness, I also felt writing this poem taking a different direction fron Keanu. This one is more about
-                sadness expressed through disgust, compared to his which is sadness through absurdity.
-            </p>
-
-        </details>
+        <div id="poem-list">
+            Gathering words...
+        </div>
 
     </main>
 
     <footer>
         <p>The Other Corner · Public Collection</p>
     </footer>
+
+    <script type="module">
+
+        import {
+            getCurrentUser
+        } from "./js/auth.js";
+
+        import {
+            loadCollection
+        } from "./js/collections.js";
+
+        const user = await getCurrentUser();
+
+        if (user) {
+            document.getElementById(
+                "author-toolbar"
+            ).hidden = false;
+        }
+
+        await loadCollection(
+            "public",
+            "poem-list",
+            Boolean(user)
+        );
+
+    </script>
+
+</body>
+</html>
+
 
 </body>
 </html>
