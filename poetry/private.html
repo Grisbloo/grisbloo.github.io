@@ -3,11 +3,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <title>Private Collection | The Other Corner</title>
     <meta name="robots" content="noindex, nofollow">
 
+    <title>Private Collection | The Other Corner</title>
     <link rel="stylesheet" href="poetry.css">
 </head>
 
@@ -15,6 +16,7 @@
 
     <nav>
         <a href="index.html">← The Other Corner</a>
+        <a href="public.html">Public Collection</a>
         <a href="/index.html">Portfolio</a>
     </nav>
 
@@ -26,27 +28,157 @@
 
     <main>
 
-        <div class="lock-panel">
+        <!-- Login interface -->
 
-            <span class="ornament">⚿</span>
+        <div id="login-panel" class="lock-panel" hidden>
 
             <h2>Behind Closed Doors</h2>
 
-            <p>
-                Not all words are meant for wandering eyes.
-            </p>
+            <p>Not all words are meant for wandering eyes.</p>
 
-            <p>
-                This collection is currently unavailable.
-            </p>
+            <form id="login-form" class="poetry-form">
+
+                <label for="email">Email</label>
+
+                <input type="email"
+                       id="email"
+                       autocomplete="username"
+                       required>
+
+                <label for="password">Password</label>
+
+                <input type="password"
+                       id="password"
+                       autocomplete="current-password"
+                       required>
+
+                <button type="submit">
+                    Unlock Collection
+                </button>
+
+            </form>
 
         </div>
+
+        <!-- Authenticated interface -->
+
+        <div id="private-panel" hidden>
+
+            <div class="author-toolbar">
+
+                <a href="write.html" class="poetry-button">
+                    + Write a Poem
+                </a>
+
+                <button id="logout-button">
+                    Lock Collection
+                </button>
+
+            </div>
+
+            <div id="poem-list"></div>
+
+            <h2>Unfinished Thoughts</h2>
+
+            <div id="draft-list"></div>
+
+        </div>
+
+        <p id="status-message"
+           class="status-message"
+           role="status"></p>
 
     </main>
 
     <footer>
         <p>The Other Corner · Private Collection</p>
     </footer>
+
+    <script type="module">
+        import {
+            login,
+            logout,
+            getCurrentUser
+        } from "./js/auth.js";
+
+        import {
+            loadCollection
+        } from "./js/collections.js";
+
+        const loginPanel =
+            document.getElementById("login-panel");
+
+        const privatePanel =
+            document.getElementById("private-panel");
+
+        const status =
+            document.getElementById("status-message");
+
+        async function initialize() {
+            const user = await getCurrentUser();
+
+            if (user) {
+                loginPanel.hidden = true;
+                privatePanel.hidden = false;
+
+                await loadCollection(
+                    "private", "poem-list", true
+                );
+
+                await loadCollection(
+                    "draft", "draft-list", true
+                );
+
+            } else {
+                loginPanel.hidden = false;
+                privatePanel.hidden = true;
+            }
+        }
+
+        document.getElementById("login-form")
+            .addEventListener("submit", async (event) => {
+
+                event.preventDefault();
+
+                const button =
+                    event.target.querySelector("button");
+
+                button.disabled = true;
+                status.textContent = "Unlocking...";
+
+                try {
+                    await login(
+                        document.getElementById("email").value,
+                        document.getElementById("password").value
+                    );
+
+                    document.getElementById("password").value = "";
+
+                    status.textContent = "";
+
+                    await initialize();
+
+                } catch (error) {
+                    status.textContent =
+                        "Unable to unlock: " + error.message;
+                } finally {
+                    button.disabled = false;
+                }
+            });
+
+        document.getElementById("logout-button")
+            .addEventListener("click", async () => {
+                try {
+                    await logout();
+                } catch (error) {
+                    status.textContent = error.message;
+                }
+            });
+
+        initialize().catch(error => {
+            status.textContent = error.message;
+        });
+    </script>
 
 </body>
 </html>
