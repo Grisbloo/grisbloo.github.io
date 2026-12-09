@@ -552,6 +552,20 @@ footer p {
     margin: 0;
 }
 
+.other-corner-link {
+    display: inline-block;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: #a39b53;
+    transition: color 0.3s ease;
+}
+
+.other-corner-link:hover {
+    color: #e5dca3;
+    text-decoration: none;
+}
+
 
 /* ==================================================
    14. RESPONSIVE DESIGN
