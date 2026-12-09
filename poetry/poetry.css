@@ -1,1 +1,284 @@
 
+/* ==================================================
+   1. THEME
+   ================================================== */
+
+:root {
+    --background: #141310;
+    --surface: #201e19;
+    --text: #d6c9a5;
+    --text-secondary: #b5ad9f;
+    --muted: #9a9180;
+    --accent: #b8aa79;
+    --border: #494332;
+    --content-width: 850px;
+}
+
+
+/* ==================================================
+   2. GLOBAL
+   ================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--background);
+    color: var(--text);
+
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.9;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 20px 25px 60px;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--text);
+}
+
+h1, h2, h3 {
+    font-weight: normal;
+}
+
+p {
+    color: var(--text-secondary);
+}
+
+
+/* ==================================================
+   3. NAVIGATION
+   ================================================== */
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 20px 30px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+
+/* ==================================================
+   4. HEADER
+   ================================================== */
+
+header {
+    text-align: center;
+    padding: 70px 20px 40px;
+}
+
+header h1 {
+    font-size: clamp(36px, 6vw, 60px);
+    font-style: italic;
+    margin: 10px 0;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 17px;
+}
+
+.ornament {
+    color: var(--accent);
+    font-size: 40px;
+}
+
+header::after {
+    content: "───── ◇ ─────";
+    display: block;
+    color: var(--accent);
+    margin-top: 30px;
+}
+
+
+/* ==================================================
+   5. INTRODUCTION
+   ================================================== */
+
+.introduction {
+    margin-bottom: 45px;
+}
+
+.introduction h2 {
+    font-size: 26px;
+}
+
+
+/* ==================================================
+   6. COLLECTION CARDS
+   ================================================== */
+
+.collection-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.collection-card {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 35px 20px;
+    text-align: center;
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.collection-card:hover {
+    background: #29261e;
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+.collection-card h2 {
+    color: var(--text);
+    font-size: 25px;
+}
+
+.collection-card p {
+    color: var(--muted);
+    font-style: italic;
+}
+
+.collection-icon {
+    font-size: 35px;
+    color: var(--accent);
+}
+
+.enter-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--accent);
+}
+
+
+/* ==================================================
+   7. POEM COLLECTIONS
+   ================================================== */
+
+.poem {
+    padding: 25px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.poem summary {
+    cursor: pointer;
+    font-size: 23px;
+    color: var(--text);
+}
+
+.poem-date {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+}
+
+.poem-content {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    font-size: 18px;
+    line-height: 2;
+    margin: 25px 0;
+}
+
+.author-note {
+    color: var(--muted);
+    font-size: 14px;
+    font-style: italic;
+    border-left: 2px solid var(--border);
+    padding-left: 15px;
+}
+
+
+/* ==================================================
+   8. PRIVATE COLLECTION
+   ================================================== */
+
+.lock-panel {
+    max-width: 450px;
+    margin: 20px auto;
+    padding: 35px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.lock-panel p {
+    font-style: italic;
+}
+
+
+/* ==================================================
+   9. FOOTER
+   ================================================== */
+
+footer {
+    text-align: center;
+    padding: 25px 20px;
+    border-top: 1px solid var(--border);
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 13px;
+    font-style: italic;
+}
+
+
+/* ==================================================
+   10. RESPONSIVE DESIGN
+   ================================================== */
+
+@media (max-width: 650px) {
+    .collection-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 40px 20px 25px;
+    }
+
+    main {
+        padding: 15px 20px 40px;
+    }
+
+    .poem-content {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none;
+    }
+
+    .collection-card:hover {
+        transform: none;
+    }
+}
