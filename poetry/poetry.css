@@ -188,8 +188,36 @@ header::after {
 
 .poem summary {
     cursor: pointer;
-    font-size: 23px;
+    font-size: 26px;
+    font-style: italic;
     color: var(--text);
+    transition: color 0.3s ease;
+}
+
+.poem summary:hover {
+    color: #fff1cf;
+}
+
+.poem[open] .poem-content {
+    animation: poem-reveal 0.5s ease;
+}
+
+@keyframes poem-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .poem[open] .poem-content {
+        animation: none;
+    }
 }
 
 .poem-date {
