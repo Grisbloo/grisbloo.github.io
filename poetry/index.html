@@ -62,6 +62,26 @@
 
         </section>
 
+        <div id="author-actions"
+     style="text-align: center; margin-top: 35px;"
+     hidden>
+
+    <a href="write.html" class="poetry-button">
+        ✎ Write a Poem
+    </a>
+
+</div>
+
+<script type="module">
+    import { getCurrentUser } from "./js/auth.js";
+
+    const user = await getCurrentUser();
+
+    if (user) {
+        document.getElementById("author-actions").hidden = false;
+    }
+</script>
+
     </main>
 
     <footer>
