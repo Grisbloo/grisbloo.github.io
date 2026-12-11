@@ -3,9 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Agentic evaluations | Automated testing and failure analysis - Victor Runyan's engineering portfolio.">
+    <meta name="description" content="Repository-level test reproducibility and failure diagnosis for Gemini CLI and OpenAI Codex.">
     <title>AI Coding Agent Research | Engineering Portfolio</title>
     <link rel="stylesheet" href="../style.css">
+    <style>
+        .research-table { width: 100%; border-collapse: collapse; }
+        .research-table th, .research-table td { text-align: left; padding: 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+        .research-table th { color: var(--accent); }
+        .table-scroll { overflow-x: auto; }
+        .research-stat strong { display: block; font-size: 30px; color: var(--accent); }
+        .research-stat p { margin: 0; }
+        pre { background: var(--bg-dark); padding: 18px; border: 1px solid var(--border); border-radius: var(--radius); overflow-x: auto; }
+        code { overflow-wrap: anywhere; }
+        pre code { overflow-wrap: normal; }
+    </style>
 </head>
 <body>
     <nav aria-label="Project navigation">
@@ -13,77 +24,107 @@
         <a href="../index.html#software">Software Engineering</a>
         <a href="../index.html#contact">Contact</a>
     </nav>
-
     <header>
         <h1>AI Coding Agent Research</h1>
-        <p>Agentic evaluations | Automated testing and failure analysis</p>
+        <p>Reproducibility, automated testing and environmental failure analysis</p>
+        <div class="header-links">
+            <a href="../assets/reports/Agentic_Systems_Test_Evaluation_Report.pdf" target="_blank" rel="noopener noreferrer">Read Technical Report ↗</a>
+            <a href="#results">View Results</a>
+        </div>
     </header>
-
     <main>
-        <section aria-label="Project demonstration and technologies">
+        <section>
             <span class="project-status archived">Archived</span>
-            <figure>
-                <img class="project-media" src="../assets/images/ai-research.png"
-                     alt="AI Coding Agent Research project demonstration"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="media-placeholder" style="display: none;">Project demonstration coming soon</div>
-                <figcaption>AI Coding Agent Research — project demonstration.</figcaption>
-            </figure>
-
+            <p class="section-description">Academic research · University of Texas at Dallas · November 9, 2026</p>
             <div class="tags">
-                <span>TypeScript</span>
-                <span>Software Testing</span>
-                <span>Node.js</span>
+                <span>TypeScript</span><span>Node.js</span><span>Rust</span><span>Cargo Nextest</span><span>WSL2</span><span>Software Testing</span>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card research-stat"><strong>Exit 0</strong><p>Gemini CLI final full CI run</p></div>
+                <div class="skill-card research-stat"><strong>6,043</strong><p>Codex Core tests executed in broad baseline</p></div>
+                <div class="skill-card research-stat"><strong>16 / 16</strong><p>Selected non-Code-Mode MCP retest passed</p></div>
             </div>
         </section>
-
         <section>
-            <h2>Project Overview</h2>
-            <p>This academic research project examined the reliability of AI coding-agent software through automated test execution and failure analysis. The work centered on investigating existing software rather than training a new language model.</p>
-            <p>My contribution involved setting up the development environment, running test suites, investigating failures, and documenting the results for the research effort.</p>
+            <h2>Research Overview</h2>
+            <p>This academic investigation examined the reproducibility of existing automated test suites in Google Gemini CLI and OpenAI Codex. The objective was to establish local test baselines, investigate unsuccessful tests, and distinguish environmental and build prerequisites from demonstrated application defects.</p>
+            <p>My contribution focused on environment setup, test execution, investigation of failures, targeted reruns, and documentation of the findings. The evaluation used existing repository tests; it did not train models, develop new behavioral benchmarks, or modify tracked application source files.</p>
         </section>
         <section>
-            <h2>Technical Implementation</h2>
-            <h3>Reproducible Environment</h3>
-            <p>The Gemini CLI evaluation was conducted in WSL2 Ubuntu with Node.js and npm. The repository revision was recorded as a7bf415f to make the results traceable to a specific source state.</p>
-
-            <h3>Automated Test Execution</h3>
-            <p>I ran snapshot and CLI test suites and examined their reports to distinguish test failures from environment and configuration problems.</p>
-
-            <h3>Failure Investigation</h3>
-            <p>The observed failures included untrusted-workspace errors and KeychainService-related tests involving availability, telemetry, fallback behavior, validation, and caching. These findings provided specific areas for further investigation.</p>
+            <h2>Methodology &amp; Environment</h2>
+            <ol>
+                <li>Clone each repository and record the exact Git revision.</li>
+                <li>Install required toolchains and dependencies.</li>
+                <li>Build required components and execute existing tests.</li>
+                <li>Retain logs and isolate unsuccessful tests.</li>
+                <li>Adjust environmental conditions or missing prerequisites and repeat targeted tests.</li>
+            </ol>
+            <div class="table-scroll"><table class="research-table">
+                <thead><tr><th>Environment</th><th>Gemini CLI</th><th>OpenAI Codex</th></tr></thead>
+                <tbody>
+                    <tr><th>Platform</th><td colspan="2">Ubuntu 26.04.1 LTS under WSL2</td></tr>
+                    <tr><th>Toolchain</th><td>Node.js 20.20.2 / npm 10.8.2</td><td>Rust 1.95.0</td></tr>
+                    <tr><th>Test runner</th><td>npm run test:ci</td><td>Cargo Nextest</td></tr>
+                    <tr><th>Commit</th><td><a href="https://github.com/google-gemini/gemini-cli/commit/a7bf415fa33f2e670c2bd38115cb95c0153b96de">a7bf415f</a></td><td><a href="https://github.com/openai/codex/commit/27fcd7cbedd7efd63fd704bd01a0cfe1d7b85a26">27fcd7cb</a></td></tr>
+                </tbody>
+            </table></div>
         </section>
         <section>
-            <h2>Challenges &amp; Solutions</h2>
-            <p>Large test suites generate substantial output, making it important to isolate failing cases and record the environment and repository revision before drawing conclusions.</p>
-            <p>Failures involving workspace trust or keychain services can depend on environmental conditions. A failing test does not by itself establish a defect in the underlying language model.</p>
+            <h2>Google Gemini CLI</h2>
+            <h3>Build prerequisites</h3>
+            <p>The initial CI run encountered package-resolution failures because the compiled core workspace entry point was missing. Running the workspace build generated the required artifact, improving the CLI workspace from zero passing test files to 478 of 479 passing files.</p>
+            <h3>Environmental failure diagnosis</h3>
+            <p>After the build, a broader CI execution reported 16,638 passes, 15 failures and 62 skips. Ten CLI failures involved workspace trust; five Core failures involved WSL-specific keychain behavior. An isolated workspace-trust rerun passed 48 tests with one skipped. Removing all three relevant WSL environment variables allowed the isolated keychain test file to pass 14 of 14 tests.</p>
+            <h3>Final verification</h3>
+            <pre><code>npm ci
+npm run build
+set -o pipefail
+env -u WSL_DISTRO_NAME -u WSLENV -u WSL_INTEROP \
+  GEMINI_CLI_TRUST_WORKSPACE=true \
+  npm run test:ci 2>&amp;1 | tee ../gemini-test-ci-final.log</code></pre>
+            <p>The full CI command ultimately exited successfully with code 0. The final consolidated test count was not recorded in the report. Dependency metadata discrepancies remained documented but did not prevent the successful run. No tracked application source edits were required.</p>
         </section>
         <section>
+            <h2>OpenAI Codex</h2>
+            <h3>Toolchain and test execution</h3>
+            <p>Local WSL filesystem and toolchain interruptions required recovery before testing could proceed. Codex Core test binaries compiled successfully. Two tests that initially encountered stack overflows passed individually with a 16 MiB minimum test-thread stack.</p>
+            <h3>Missing integration-test dependencies</h3>
+            <p>Failure investigation identified missing auxiliary executables. Building test_stdio_server and codex enabled verified recoveries in two previously failing tests. A targeted MCP truncation group passed 8 of 8 tests.</p>
+            <pre><code>CARGO_BUILD_JOBS=1 cargo build -p codex-rmcp-client --bin test_stdio_server
+CARGO_BUILD_JOBS=1 cargo build -p codex-cli --bin codex</code></pre>
+            <h3>Remaining build blocker</h3>
+            <p>The codex-code-mode-host build was blocked when its V8 v152.2.0 dependency attempted to download a generated binding from an upstream URL returning HTTP 404. A combined MCP retest returned 16 passes and 3 failures. Excluding the three problematic tests produced a selected 16-test group with no failures. No full post-remediation Codex run was completed.</p>
+        </section>
+        <section id="results">
             <h2>Testing &amp; Results</h2>
-            <p>In the recorded Gemini CLI snapshot run, all 4 test files passed, with 75 of 76 individual tests passing. The CLI run reported 478 passing files and 1 failing file, with 7,756 passing tests and 10 failing tests. These are recorded suite results, not an agent task-success score.</p>
-            <p>The project is archived in the portfolio; the results represent the recorded research run rather than a claim about current upstream software.</p>
+            <h3>Codex Core — broad baseline before helper builds</h3>
+            <div class="table-scroll"><table class="research-table">
+                <thead><tr><th>Outcome</th><th>Count</th></tr></thead>
+                <tbody><tr><td>Executed</td><td>6,043</td></tr><tr><td>Passed</td><td>5,569</td></tr><tr><td>Failed</td><td>472</td></tr><tr><td>Timed out</td><td>2</td></tr><tr><td>Additional skipped</td><td>9</td></tr><tr><td>Elapsed time</td><td>Approximately 31 minutes</td></tr></tbody>
+            </table></div>
+            <h3>Verification after intervention</h3>
+            <div class="table-scroll"><table class="research-table">
+                <thead><tr><th>Test scope</th><th>Result</th></tr></thead>
+                <tbody><tr><td>Gemini CLI full CI</td><td>Exit code 0</td></tr><tr><td>Gemini isolated keychain tests</td><td>14 / 14 passed</td></tr><tr><td>Codex MCP truncation</td><td>8 / 8 passed</td></tr><tr><td>Codex combined MCP group</td><td>16 / 19 passed</td></tr><tr><td>Codex selected non-Code-Mode MCP group</td><td>16 / 16 passed</td></tr></tbody>
+            </table></div>
+            <p class="section-description">The retest groups overlap and must not be added together. These results measure test execution under specific conditions, not comparative coding-agent intelligence or production reliability.</p>
         </section>
         <section>
-            <h2>Project Gallery</h2>
-            <div class="gallery">
-                <!-- Add additional screenshots here when they are available.
-                     Example (update the filename to match the uploaded image):
-                     <figure>
-                         <img src="../assets/images/ai-research-detail.png" alt="Detailed project screenshot" loading="lazy">
-                         <figcaption>Describe what this screenshot demonstrates.</figcaption>
-                     </figure>
-                -->
-            </div>
-            <p class="section-description">A terminal capture of the test summary or a sanitized failure-analysis report would be suitable supporting evidence.</p>
+            <h2>Conclusions &amp; Limitations</h2>
+            <p>The central finding was that failing automated tests may reflect missing build artifacts, environment assumptions, auxiliary binaries or unavailable upstream dependencies rather than application logic defects. No application logic defects were conclusively established by this investigation.</p>
+            <p>This was a single-machine evaluation of fixed repository revisions. The initial Codex failures were not exhaustively reclassified, and a complete post-remediation run remains outstanding. The two repositories have different test scopes, so their raw pass counts are not equivalent measures of quality.</p>
+            <p>Recommended next steps include documenting prerequisite builds, isolating environment assumptions, investigating the V8 artifact source and completing bounded post-fix evaluations.</p>
         </section>
         <section>
             <h2>Research Materials</h2>
-            <p>No public repository or research report is linked for this project at present.</p>
+            <p>Reproducibility and Test-Suite Evaluation of Gemini CLI and OpenAI Codex — technical research report, November 9, 2026. Includes methodology, detailed findings, reproducibility commands and evidence limitations.</p>
+            <div class="contact-links">
+                <a href="../assets/reports/Agentic_Systems_Test_Evaluation_Report.pdf" target="_blank" rel="noopener noreferrer">Read Full Report ↗</a>
+                <a href="https://github.com/google-gemini/gemini-cli" target="_blank" rel="noopener noreferrer">Gemini CLI repository ↗</a>
+                <a href="https://github.com/openai/codex" target="_blank" rel="noopener noreferrer">Codex repository ↗</a>
+            </div>
         </section>
     </main>
-
-    <footer>
-        <p>Engineering Portfolio | 2026</p>
-    </footer>
+    <footer><p>Engineering Portfolio | 2026</p></footer>
 </body>
 </html>
