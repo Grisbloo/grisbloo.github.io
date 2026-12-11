@@ -22,12 +22,27 @@
     <main>
         <section aria-label="Project demonstration and technologies">
             <span class="project-status in-development">In Development</span>
-            <figure>
-                <img class="project-media" src="../../assets/videos/SamanthasWorld-Demo.mp4"
-                     alt="Samantha&#x27;s World project demonstration"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="media-placeholder" style="display: none;">Project demonstration coming soon</div>
-                <figcaption>Samantha&#x27;s World — project demonstration.</figcaption>
+          <figure>
+                <video class="project-media"
+                       src="../../assets/videos/SamanthasWorld-Demo.mp4"
+                       autoplay
+                       loop
+                       muted
+                       playsinline
+                       controls
+                       preload="metadata"
+                       aria-label="Samantha's World project demonstration"
+                       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    Your browser does not support video playback.
+                </video>
+            
+                <div class="media-placeholder" style="display: none;">
+                    Project demonstration coming soon
+                </div>
+            
+                <figcaption>
+                    Samantha's World — project demonstration.
+                </figcaption>
             </figure>
 
             <div class="tags">
