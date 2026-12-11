@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Real-time computer vision and temporal gesture recognition - Victor Runyan's engineering portfolio.">
+    <meta name="description" content="Real-time ASL alphabet recognition, temporal machine learning, and modular Python architecture - Victor Runyan's engineering portfolio.">
     <title>American Sign Language Translator | Engineering Portfolio</title>
     <link rel="stylesheet" href="../style.css">
 </head>
@@ -13,85 +13,118 @@
         <a href="../index.html#software">Software Engineering</a>
         <a href="../index.html#contact">Contact</a>
     </nav>
-
     <header>
         <h1>American Sign Language Translator</h1>
         <p>Real-time computer vision and temporal gesture recognition</p>
     </header>
-
     <main>
         <section aria-label="Project demonstration and technologies">
-            <span class="project-status in-development">In Development</span>
+            <span class="project-status completed">Completed</span>
             <figure>
                 <img class="project-media" src="../assets/gifs/ASLTranslator.gif"
-                     alt="American Sign Language Translator project demonstration"
+                     alt="Live ASL alphabet recognition demonstration"
                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                <div class="media-placeholder" style="display: none;">Project demonstration coming soon</div>
+                <div class="media-placeholder" style="display: none;">Project demonstration unavailable</div>
                 <figcaption>American Sign Language Translator — project demonstration.</figcaption>
             </figure>
-
             <div class="tags">
-                <span>Python</span>
-                <span>LSTM</span>
-                <span>MediaPipe</span>
-                <span>YOLO</span>
+                <span>Python</span><span>PyTorch</span><span>LSTM</span><span>MediaPipe</span><span>YOLO</span><span>OpenCV</span><span>NumPy</span><span>OOP</span>
             </div>
         </section>
-
         <section>
             <h2>Project Overview</h2>
-            <p>This project explores recognizing American Sign Language letters from camera input using computer vision and machine learning. The objective is to turn visual hand movement into letter predictions, rather than requiring a user to enter text manually.</p>
-            <p>I developed the recognition pipeline to combine hand detection, landmark extraction, and sequence classification. It is an ongoing project, and full continuous-language translation is a broader goal rather than an established capability.</p>
+            <p>Originally developed as a collaborative computer vision project at the University of Texas at Dallas, this application recognizes individual letters of the American Sign Language alphabet from live camera input. It combines object detection, hand landmark extraction, and temporal neural network classification.</p>
+            <p>After the academic project concluded, I independently continued development, restructuring the inference pipeline into a modular, class-based desktop application. The project is completed within its alphabet recognition scope.</p>
+        </section>
+        <section>
+            <h2>Phase I — Academic Group Project</h2>
+            <p>The original project was developed collaboratively by Suchi Jain, Lauren Anderson, Nicholas Ackley, and Victor Runyan. Our team collected a custom gesture dataset, trained a sequence classifier, and deployed the recognition pipeline on an NVIDIA Jetson Orin Nano.</p>
+            <h3>Reported Academic Results</h3>
+            <ul>
+                <li><strong>97.8% validation accuracy</strong> against an original target of 95%.</li>
+                <li><strong>30–45 FPS</strong> reported inference performance on Jetson Orin Nano.</li>
+                <li><strong>4,676 gesture sequences</strong> in the custom dataset.</li>
+                <li><strong>26 output classes</strong>, including motion-dependent letters J and Z.</li>
+                <li>Reported validation loss of 0.0775 and training loss of 0.0997.</li>
+            </ul>
+            <p class="section-description">These measurements are from the original group report and do not establish the performance of the subsequent independent desktop implementation.</p>
+            <h3>Data Collection and Edge Deployment</h3>
+            <p>The team expanded the dataset and developed validation scripts to identify frozen or invalid coordinate sequences. Deployment on ARM64 hardware required resolving dependency conflicts, including compiling torchvision from source to restore compatibility with the Jetson CUDA environment.</p>
+        </section>
+        <section>
+            <h2>Phase II — Independent Development</h2>
+            <p>I separated the original live inference script into dedicated components with clearly defined responsibilities. The desktop implementation retains the fundamental detection, landmark extraction, and temporal classification pipeline while separating camera acquisition, preprocessing, inference, and display logic.</p>
+            <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;text-align:left;">
+                    <thead><tr><th style="padding:10px;">Component</th><th style="padding:10px;">Responsibility</th></tr></thead>
+                    <tbody>
+                        <tr><td style="padding:10px;"><code>CameraReader.py</code></td><td style="padding:10px;">Threaded webcam acquisition and frame retrieval.</td></tr>
+                        <tr><td style="padding:10px;"><code>HandDetector.py</code></td><td style="padding:10px;">YOLO detection and padded bounding regions.</td></tr>
+                        <tr><td style="padding:10px;"><code>FeatureExtractor.py</code></td><td style="padding:10px;">MediaPipe landmarks and wrist-relative coordinate normalization.</td></tr>
+                        <tr><td style="padding:10px;"><code>LSTM_Interfacer.py</code></td><td style="padding:10px;">Rolling temporal buffer and model inference.</td></tr>
+                        <tr><td style="padding:10px;"><code>ASL_Model.py</code></td><td style="padding:10px;">PyTorch neural network definition.</td></tr>
+                        <tr><td style="padding:10px;"><code>Training_Model.py</code></td><td style="padding:10px;">Dataset loading, training, validation, checkpointing and early stopping.</td></tr>
+                        <tr><td style="padding:10px;"><code>main.py</code></td><td style="padding:10px;">Pipeline orchestration, confidence filtering and OpenCV display.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>The refactoring focuses on separation of concerns and maintainability. The original academic scripts are preserved in the repository's archive directory.</p>
         </section>
         <section>
             <h2>Technical Implementation</h2>
             <h3>Hand Detection and Preprocessing</h3>
-            <p>YOLO is used to locate the hand region, while MediaPipe extracts 21 hand landmarks. These landmarks provide structured positional information for the recognition model.</p>
-
+            <p>YOLO identifies a candidate region, which is padded and cropped before MediaPipe extracts 21 three-dimensional hand landmarks. The coordinates are normalized relative to the wrist, producing a 63-feature representation per successful observation.</p>
             <h3>Temporal Classification</h3>
-            <p>An LSTM processes sequences of 16 frames, allowing the model to use changes in hand position over time rather than relying exclusively on a single image. This is particularly relevant for letters such as J and Z that involve movement.</p>
-
+            <p>A rolling window of 16 landmark observations feeds a two-layer LSTM with 128 hidden features per layer. The final temporal output passes through a 64-feature fully connected layer, ReLU activation, training-time dropout of 30%, and a 26-class output layer. Temporal information allows the model to represent moving gestures such as J and Z.</p>
             <h3>Real-Time Inference</h3>
-            <p>The pipeline connects image capture, hand detection, landmark extraction, and model inference in a single processing flow. The resulting prediction and confidence can be displayed during a live demonstration.</p>
+            <p>The independent implementation uses a threaded camera reader and a sequential processing loop. Softmax converts model logits into class probabilities, and the interface displays a predicted letter only when its confidence exceeds 70%. Low-confidence and missing-hand states are displayed separately.</p>
+            <h3>Training Pipeline</h3>
+            <p>The training script uses an 80/20 training-validation split, Adam optimization, cross-entropy loss, checkpointing based on validation loss, and early stopping with a patience of ten epochs.</p>
         </section>
         <section>
             <h2>Challenges &amp; Solutions</h2>
-            <p>A static image classifier cannot reliably describe gestures that depend on motion. Introducing a temporal sequence allows the recognition system to represent those changes across multiple frames.</p>
-            <p>Another challenge is keeping the preprocessing and inference stages consistent while handling variations in hand position and visibility.</p>
+            <p><strong>Dynamic gestures:</strong> Static images cannot fully describe letters involving movement. Temporal sequence classification provides the network with motion information.</p>
+            <p><strong>Data quality:</strong> The original group developed dataset correction tools to identify unusable sequences and recollect problematic samples.</p>
+            <p><strong>Maintainability:</strong> The independent implementation isolates individual processing responsibilities so that components can be inspected and revised separately.</p>
+            <p><strong>Hardware compatibility:</strong> The academic implementation required native dependency compilation for embedded GPU deployment; the independent version targets desktop execution.</p>
         </section>
         <section>
             <h2>Testing &amp; Results</h2>
-            <p>Live demonstrations were used to inspect the model predictions and confidence values. In earlier testing, individual predictions were observed around 90–95% confidence. This is model confidence, not a measured overall accuracy rate.</p>
-            <p>A more complete evaluation would report performance on a held-out dataset, per-letter accuracy, and confusion between visually similar letters.</p>
+            <p>The original group evaluated validation accuracy and loss, and demonstrated live inference on embedded hardware. The reported results are documented in the academic report.</p>
+            <p>The independent implementation retains the dataset and sequence-classification approach, but has not undergone equivalent post-refactoring accuracy or throughput benchmarking. Architectural improvements should not be interpreted as verified gains in recognition accuracy or inference speed.</p>
         </section>
         <section>
-            <h2>Future Development</h2>
-            <p>Improve robustness under varied camera conditions and continue work on combining individual letter predictions into words.</p>
+            <h2>Project Scope &amp; Limitations</h2>
+            <p>The completed project recognizes individual alphabet gestures; it does not translate continuous ASL conversations, grammar, or sentences. The original report identifies visually similar letters, tracking instability, and camera conditions as remaining challenges.</p>
+            <p>Running the public repository requires compatible Python dependencies, model assets and trained weights, and appropriate local camera and dataset paths. Trained weights are not included in the supplied repository snapshot. Further portability and independent runtime validation would be useful, but no additional development is currently scheduled.</p>
         </section>
         <section>
             <h2>Project Gallery</h2>
             <div class="gallery">
-                <!-- Add additional screenshots here when they are available.
-                     Example (update the filename to match the uploaded image):
-                     <figure>
-                         <img src="../assets/images/asl-translator-detail.png" alt="Detailed project screenshot" loading="lazy">
-                         <figcaption>Describe what this screenshot demonstrates.</figcaption>
-                     </figure>
-                -->
+                <figure>
+                    <img src="../assets/gifs/ASLTranslator.gif" alt="ASL recognition demonstration" loading="lazy">
+                    <figcaption>Live recognition demonstration. Click to enlarge.</figcaption>
+                </figure>
+                <figure>
+                    <img src="../assets/images/LSTM Training Curves.png" alt="ASL Translator training and evaluation graph" loading="lazy">
+                    <figcaption>Training and evaluation graph from the project repository. Click to enlarge.</figcaption>
+                </figure>
+                <figure>
+                    <img src="../assets/images/ASLTranslatorGraph.png" alt="ASL Translator Pipeline" loading="lazy">
+                    <figcaption>Information pipline graph from the project repository. Click to enlarge.</figcaption>
+                </figure>
             </div>
-            <p class="section-description">A live camera screenshot with landmarks and prediction output would demonstrate the recognition pipeline.</p>
         </section>
         <section>
-            <h2>Source Code</h2>
+            <h2>Source Code &amp; Academic Report</h2>
+            <p>The public repository contains the independent implementation, archived academic scripts and gesture dataset. The report documents the original collaborative work.</p>
             <div class="contact-links">
                 <a href="https://github.com/Grisbloo/AmericanSignLanguageTranslator" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a>
+                <a href="../assets/reports/ASL_Translator_Report.pdf" target="_blank" rel="noopener noreferrer">Read Academic Report ↗</a>
             </div>
         </section>
     </main>
-
-    <footer>
-        <p>Engineering Portfolio | 2026</p>
-    </footer>
+    <footer><p>Engineering Portfolio | 2026</p></footer>
     <script src="/lightbox.js" defer></script>
 </body>
 </html>
