@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Faculty observation and evaluation management | University capstone - Victor Runyan's engineering portfolio.">
+    <meta name="description" content="Faculty observation and evaluation management system, relational database engineering, and software development team leadership - Victor Runyan's engineering portfolio.">
     <title>Assessment Helper | Engineering Portfolio</title>
     <link rel="stylesheet" href="../style.css">
 </head>
@@ -21,18 +22,25 @@
 
     <main>
         <section aria-label="Project demonstration and technologies">
-            <span class="project-status in-development">In Development</span>
+            <span class="project-status completed">Completed</span>
             <figure>
-                <img class="project-media" src="../assets/gifs/assessment-helper.gif"
-                     alt="Assessment Helper project demonstration"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <video class="project-media" src="../assets/videos/assessment-helper-demo.mp4"
+                       autoplay loop muted playsinline
+                       aria-label="Assessment Helper project demonstration"
+                       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"></video>
                 <div class="media-placeholder" style="display: none;">Project demonstration coming soon</div>
-                <figcaption>Assessment Helper — project demonstration.</figcaption>
+                <figcaption>Assessment Helper — faculty evaluation and administrative workflow demonstration.</figcaption>
             </figure>
 
             <div class="tags">
                 <span>PostgreSQL</span>
                 <span>Database Design</span>
+                <span>Python</span>
+                <span>FastAPI</span>
+                <span>React</span>
+                <span>TypeScript</span>
+                <span>Docker</span>
+                <span>REST API</span>
                 <span>Full Stack</span>
                 <span>Team Leadership</span>
             </div>
@@ -40,53 +48,183 @@
 
         <section>
             <h2>Project Overview</h2>
-            <p>Assessment Helper is a university web application designed to coordinate faculty teaching observations and evaluations. The goal is to replace fragmented scheduling and tracking processes with a centralized workflow for faculty members and assessment coordinators.</p>
-            <p>I contributed to the database design and development as a member of the database team, and later took on team leadership responsibilities. My work focused on organizing the data needed to support the observation lifecycle and coordinating the project across development teams.</p>
+            <p>Assessment Helper is a web application developed as part of the University of Texas at Dallas Computer Science senior capstone program during the Fall 2026 semester. The application was designed to centralize the faculty teaching observation and evaluation process, replacing fragmented scheduling, manual coordination, and record tracking with a structured digital workflow.</p>
+
+            <p>The system brings faculty information, teaching assignments, evaluation eligibility, observer selection, observation requests, surveys, and administrative reporting into a single application. Faculty members can participate in the evaluation process while Assessment Committee members can monitor its progress through centralized dashboards.</p>
+
+            <p>The project was developed by a six-person software engineering team working directly with a university client. Development responsibilities were divided between frontend, backend, and database teams, with regular client meetings used to clarify requirements, demonstrate progress, and address changes throughout the semester.</p>
         </section>
+
+        <section>
+            <h2>My Role &amp; Contributions</h2>
+            <p>I initially joined the project as a database developer and later assumed team leadership responsibilities. My technical work focused on designing and maintaining the relational data model supporting the faculty evaluation lifecycle, while my leadership responsibilities involved coordinating development across the three component teams.</p>
+
+            <h3>Database Engineering</h3>
+            <p>Working alongside the other database developer, I contributed to translating client requirements into database entities, relationships, constraints, and initialization scripts. The database needed to represent both existing university academic information and the records generated throughout the evaluation process.</p>
+
+            <p>As requirements evolved, the database design was revised to accommodate changes in evaluation scheduling, teaching assignments, observer requests, observation templates, and survey responses. The final entity relationship diagram documents how these components are connected.</p>
+
+            <h3>Team Leadership</h3>
+            <p>As team lead, I helped coordinate development priorities, distribute responsibilities, track project progress, communicate requirements between teams, and identify integration problems. This required maintaining an understanding of the frontend and backend requirements in addition to my own database responsibilities.</p>
+
+            <h3>Documentation &amp; Deployment</h3>
+            <p>I contributed to the final project documentation, database diagrams, presentation materials, and installation instructions. I also worked through fresh-installation and deployment issues to establish a reproducible local setup for the completed application.</p>
+        </section>
+
         <section>
             <h2>Technical Implementation</h2>
+
             <h3>Application Architecture</h3>
-            <p>The project uses a three-tier architecture with a React and TypeScript frontend, a Python/FastAPI backend, and a PostgreSQL database. This separates the user interface, application logic, and persistent data.</p>
+            <p>The application uses a three-tier architecture consisting of a React and TypeScript frontend, a Python backend built with FastAPI, and a PostgreSQL relational database. Tailwind CSS is used for frontend styling, while SQLAlchemy and psycopg provide backend database connectivity.</p>
+
+            <p>Separating the presentation, application, and data layers allowed the frontend, backend, and database teams to develop their respective components independently while maintaining shared interfaces and data requirements.</p>
 
             <h3>Relational Database Design</h3>
-            <p>The database models departments, academic terms, professors, courses, teaching assignments, evaluation cycles, observation templates, signups, observer requests, observations, and survey responses. These relationships connect academic information with the evaluation workflow.</p>
+            <p>The PostgreSQL database models departments, academic terms, professors, courses, course sections, teaching assignments, evaluation cycles, observation templates, observation signups, observer requests, observations, and survey responses.</p>
 
-            <h3>Evaluation Workflow</h3>
-            <p>The requirements include configurable evaluation cycles, observer selection and confirmation, observation deadlines, feedback surveys, and administrative reporting. The design accounts for different observation frequencies and role-specific access.</p>
+            <p>Academic records and evaluation records are connected through relational keys, allowing the system to associate faculty members with their teaching history, applicable evaluation cycles, observer assignments, and completed observations without storing the same academic information repeatedly.</p>
 
-            <h3>Team Coordination</h3>
-            <p>As a team lead, I helped coordinate frontend, backend, and database responsibilities, resolve inconsistencies between components, and prepare project deliverables.</p>
+            <p>The separation of academic entities from evaluation-specific entities also allows historical information to be retained independently of individual observation cycles.</p>
+
+            <h3>Faculty Evaluation Scheduling</h3>
+            <p>The evaluation workflow is designed around different observation frequencies based on faculty appointment level. Assistant professors are evaluated annually, while associate and full professors are evaluated on a two-year cycle.</p>
+
+            <p>Evaluation cycles organize the process into defined periods with separate deadlines for faculty signup, observation completion, and feedback submission. These records provide the foundation for determining which faculty members are due for evaluation and tracking their progress throughout the cycle.</p>
+
+            <h3>Observer Matching &amp; Confirmation</h3>
+            <p>The observer selection workflow uses faculty information, department membership, appointment level, and academic focus areas to support the selection of appropriate observers.</p>
+
+            <p>Observer requests are represented separately from completed observations, allowing the system to distinguish between proposed assignments, confirmed assignments, and completed evaluation activities. The workflow also accounts for request expiration and confirmation deadlines.</p>
+
+            <h3>Observation Templates &amp; Feedback</h3>
+            <p>Observation templates provide a structured format for recording faculty teaching assessments. The application supports configurable evaluation criteria and rating structures, together with feedback and survey records associated with the observation process.</p>
+
+            <p>These records allow the system to distinguish between an observation that has been scheduled, an observation that has occurred, and an evaluation process that has received the required feedback.</p>
+
+            <h3>Assessment Committee Dashboard</h3>
+            <p>The administrative dashboard provides Assessment Committee members with a centralized view of faculty evaluation progress. Dashboard metrics cover faculty eligibility, participation, observer utilization, outstanding observations, survey completion, and overdue evaluation activities.</p>
+
+            <p>Rather than requiring committee members to manually compare individual faculty records, the dashboard brings together information from the underlying evaluation workflow to support administrative oversight.</p>
+
+            <h3>CourseBook Data Integration</h3>
+            <p>The application integrates with the UT Dallas CourseBook data provided through the Nebula Labs API. Academic information is imported into PostgreSQL to provide the application with faculty, course, section, and teaching assignment data.</p>
+
+            <p>The importer runs as a separate startup service, with configurable academic term and course prefix settings. API credentials and anonymization configuration are supplied through environment variables rather than being embedded directly in the application source code.</p>
+
+            <h3>Containerized Deployment</h3>
+            <p>Docker Compose manages the PostgreSQL database, CourseBook importer, and FastAPI backend. The importer runs as a one-time initialization process, and the backend is configured to wait until the importer completes successfully.</p>
+
+            <p>The PostgreSQL database uses persistent volume storage so that application data is retained when containers are stopped or recreated. The React frontend is launched separately through the Vite development server using npm.</p>
+
+            <p>A local installation guide was prepared to document the required environment variables, dependencies, startup sequence, service verification, and known deployment issues.</p>
         </section>
+
         <section>
             <h2>Challenges &amp; Solutions</h2>
-            <p>One of the central design challenges was translating university evaluation policies into a relational data model while keeping the workflow flexible enough to accommodate different faculty roles and evaluation cycles.</p>
-            <p>Another challenge was maintaining agreement between the database schema, backend interfaces, and frontend expectations as the project evolved.</p>
+
+            <p><strong>Translating university policy into software.</strong> Faculty evaluation requirements involve several related conditions, including appointment level, evaluation frequency, departmental membership, observer eligibility, and submission deadlines. These requirements were separated into academic records, evaluation cycles, and workflow-specific entities so that the database could represent the process without reducing it to a single scheduling table.</p>
+
+            <p><strong>Evolving database requirements.</strong> As the client clarified the intended observation process, the initial data model needed to be revised. Maintaining the entity relationship diagram alongside the database schema helped communicate these changes and their effects on the other development teams.</p>
+
+            <p><strong>Cross-team integration.</strong> Developing the frontend, backend, and database simultaneously introduced inconsistencies between the information expected by the interface, the data returned by API endpoints, and the records available in PostgreSQL. Resolving these problems required coordination between teams and revisions to component interfaces as the application evolved.</p>
+
+            <p><strong>Database initialization and persistence.</strong> PostgreSQL initialization scripts execute when a new database volume is created, rather than every time a container starts. This distinction was important when testing schema changes and rebuilding the application. The deployment documentation explains the difference between restarting services, rebuilding containers, and intentionally resetting database storage.</p>
+
+            <p><strong>Windows and Linux compatibility.</strong> During deployment testing, the CourseBook importer's startup script failed inside its Linux container because of Windows CRLF line endings. Converting the script to LF and rebuilding the container resolved the startup issue. This procedure was included in the installation guide.</p>
+
+            <p><strong>Environment configuration.</strong> The frontend could load successfully while dashboard requests returned internal server errors because the backend had not received the required PostgreSQL credentials. Inspecting the backend logs identified the database authentication problem. The final setup instructions emphasize creating the local environment file and executing Docker Compose commands from the repository root.</p>
+
+            <p><strong>Reproducible deployment.</strong> A working installation on one developer's computer does not guarantee that another developer can reproduce it. Fresh-installation testing helped identify configuration assumptions and platform-specific problems that were subsequently addressed in the deployment documentation.</p>
         </section>
+
         <section>
             <h2>Testing &amp; Results</h2>
-            <p>Validation focused on the consistency of database relationships and the end-to-end observation workflow, including signups, requests, confirmations, and feedback. These are the principal workflow areas to verify; a final test count or coverage figure is not available here.</p>
+
+            <p>The completed capstone demonstrates a centralized faculty observation and evaluation workflow supported by a relational database, REST API, external academic data integration, and role-oriented user interfaces.</p>
+
+            <p>The final project presentation reported the following implementation figures:</p>
+
+            <ul>
+                <li><strong>110 faculty records</strong> represented within the system.</li>
+                <li><strong>71 API endpoints</strong> supporting application functionality.</li>
+                <li><strong>7 process KPIs</strong> supporting evaluation tracking and administrative oversight.</li>
+                <li><strong>6 development team members</strong> working across frontend, backend, and database responsibilities.</li>
+            </ul>
+
+            <p>Validation activities focused on database relationships, faculty evaluation eligibility, observer selection and confirmation, observation records, survey responses, dashboard behavior, and communication between application components.</p>
+
+            <p>Deployment testing also included starting the application from a fresh local environment, configuring external API credentials, verifying database connectivity, checking container startup behavior, and confirming communication between the React frontend and FastAPI backend.</p>
+
+            <p>The project was completed as a university capstone in December 2026, with a final application demonstration, technical documentation, database diagrams, installation instructions, and a client-facing presentation. A consolidated automated test coverage figure was not recorded here.</p>
         </section>
+
         <section>
             <h2>Future Development</h2>
-            <p>Complete remaining integration work, document the final schema and workflow, and record the final validation results.</p>
+
+            <p>Although the capstone development period has concluded, the application provides a foundation for further development and eventual institutional deployment.</p>
+
+            <ul>
+                <li>Integration with university Single Sign-On (SSO).</li>
+                <li>Automated email notifications and deadline reminders.</li>
+                <li>Calendar integration for observation scheduling.</li>
+                <li>Expanded evaluation reporting and export functionality.</li>
+                <li>Additional automated integration and regression testing.</li>
+                <li>Production deployment, security review, and automated database backup procedures.</li>
+            </ul>
+
+            <p>The submitted application represents the completed academic capstone rather than a fully production-hardened university service.</p>
         </section>
+
         <section>
             <h2>Project Gallery</h2>
             <div class="gallery">
-                <!-- Add additional screenshots here when they are available.
-                     Example (update the filename to match the uploaded image):
-                     <figure>
-                         <img src="../assets/images/assessment-helper-detail.png" alt="Detailed project screenshot" loading="lazy">
-                         <figcaption>Describe what this screenshot demonstrates.</figcaption>
-                     </figure>
-                -->
+
+                <figure>
+                    <img src="../assets/images/assessment-helper-dashboard.png"
+                         alt="Assessment Committee executive dashboard"
+                         loading="lazy">
+                    <figcaption>Assessment Committee dashboard displaying faculty evaluation progress and administrative metrics.</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/assessment-helper-workflow.png"
+                         alt="Assessment Helper faculty observation workflow"
+                         loading="lazy">
+                    <figcaption>Faculty observation and evaluation workflow within the application.</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/assessment-helper-erd.png"
+                         alt="Assessment Helper final database entity relationship diagram"
+                         loading="lazy">
+                    <figcaption>Final PostgreSQL entity relationship diagram connecting academic records with the faculty evaluation lifecycle.</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/assessment-helper-architecture.png"
+                         alt="Assessment Helper system architecture diagram"
+                         loading="lazy">
+                    <figcaption>System architecture illustrating the frontend, backend, PostgreSQL database, and CourseBook integration.</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="../assets/images/assessment-helper-poster.png"
+                         alt="Assessment Helper Fall 2026 senior capstone presentation poster"
+                         loading="lazy">
+                    <figcaption>Final Fall 2026 senior capstone presentation poster summarizing the project objectives, implementation, and results.</figcaption>
+                </figure>
+
             </div>
-            <p class="section-description">A screenshot of the observation dashboard or a database relationship diagram would illustrate the workflow and data architecture.</p>
         </section>
+
         <section>
-            <h2>Source Code</h2>
+            <h2>Source Code &amp; Documentation</h2>
+            <p>The project repository contains the application source code, database initialization scripts, Docker Compose configuration, development documentation, and local installation instructions.</p>
+
             <div class="contact-links">
-                <a href="https://github.com/CapstoneUTDTeam2/AssessmentHelperCapstone" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a>
+                <a href="https://github.com/CapstoneUTDTeam2/AssessmentHelperCapstone"
+                   target="_blank"
+                   rel="noopener noreferrer">View GitHub Repository ↗</a>
             </div>
         </section>
     </main>
