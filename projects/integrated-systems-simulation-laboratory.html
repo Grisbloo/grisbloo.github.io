@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive numerical engineering simulation laboratory in Godot - Victor Runyan's engineering portfolio.">
+    <title>Integrated Systems Simulation Laboratory | Engineering Portfolio</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <nav aria-label="Project navigation">
+        <a href="../index.html">← Back to Portfolio</a>
+        <a href="../index.html#games">Games &amp; Simulations</a>
+        <a href="../index.html#contact">Contact</a>
+    </nav>
+    <header>
+        <h1>Integrated Systems Simulation Laboratory</h1>
+        <p>Numerical sensing, signal analysis, state estimation, and interactive engineering experiments</p>
+    </header>
+    <main>
+        <section aria-label="Project demonstration and technologies">
+            <span class="project-status expanding">Functional — Expanding</span>
+            <figure>
+                <img class="project-media" src="../assets/gifs/radar-simulation.gif" alt="Earlier moving-object estimation demonstration"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="media-placeholder" style="display: none;">Project demonstration coming soon</div>
+                <figcaption>Integrated Systems Simulation Laboratory — project demonstration.</figcaption>
+            </figure>
+            <div class="tags">
+                <span>Godot</span>
+                <span>GDScript</span>
+                <span>Numerical Simulation</span>
+                <span>Signal Analysis</span>
+                <span>State Estimation</span>
+                <span>Experimental Benchmarking</span>
+            </div>
+        </section>
+        <section>
+            <h2>Project Overview</h2>
+            <p>The Integrated Systems Simulation Laboratory is an independent engineering project exploring how sensing, signal processing, mathematical estimation, and simulated motion relate to one another. Originally developed as a moving-object tracking experiment, it has expanded into a multi-workspace application for examining individual engineering concepts through interactive models and quantitative tests.</p>
+            <p>The long-term objective is to understand the behavior and relationships of these systems through computation rather than visual imitation. The current application contains distinct numerical experiments, educational visualizations, and a simplified CIWS game simulation. It is not a validated high-fidelity physical model or a fully unified sensor engine.</p>
+        </section>
+        <section>
+            <h2>Technical Implementation</h2>
+            <h3>Radar Laboratory</h3>
+            <p>RadarLab models observations of moving objects in a virtual environment. Its current numerical sensor approximation supports mechanical, PESA, and AESA scanning behavior, continuous-wave, pulse, and pulse-Doppler configurations, and search and tracking presentation modes. The PPI and B-Scope present simulated observations, and the interface reports detection and track statistics.</p>
+            <p>The model uses assumed sensor and environmental parameters, synthetic measurement uncertainty, and assigned object signatures. It does not solve electromagnetic fields, individual antenna element behavior, or physical receiver electronics.</p>
+            <h3>Signal Analysis</h3>
+            <p>Interactive waveform and frequency-comparison tools demonstrate relationships between amplitude, frequency, phase, period, and wavelength. The radar signal scope displays a modeled range-power profile, rather than a sampled RF or I/Q receiver waveform.</p>
+            <h3>Reflectivity Analysis</h3>
+            <p>This workspace illustrates reflection, scattering, absorption, diffraction, and material interactions. Wavelength calculations and energy-balance arithmetic are implemented; the specimen graphics and material-dependent interactions remain primarily illustrative.</p>
+            <h3>Estimation Laboratory</h3>
+            <p>EstimationLab investigates measurement uncertainty, numerical filtering, forecasting, and statistical monitoring. It includes raw observations, alpha, alpha-beta, and alpha-beta-gamma estimation, adaptive estimator selection, synthetic experiments, and benchmark visualization.</p>
+            <p>Some experiments use live simulated motion while others use independent synthetic datasets. Their results describe the specific experiment, not the performance of a real radar.</p>
+            <h3>CIWS Game Simulation</h3>
+            <p>A separate simplified game simulation combines moving objects, synthetic positional observations, numerical estimation, geometric turret movement, and simulated projectile behavior. It uses its own sensor and estimation implementation; full integration with RadarLab is not established.</p>
+        </section>
+        <section>
+            <h2>Challenges &amp; Solutions</h2>
+            <p>An important engineering challenge has been separating visual presentation from actual computational behavior. Source-code reviews identified independently animated displays, simplified sensor models, disconnected experiments, and unfinished components. Subsequent RadarLab development introduced a numerical sensor model and sensor-driven displays.</p>
+            <p>The project now emphasizes explicit data provenance, model assumptions, reproducible experiments, and clear distinctions between numerical approximations, illustrative graphics, and unimplemented physical behavior.</p>
+        </section>
+        <section>
+            <h2>Testing &amp; Results</h2>
+            <p>An earlier estimation experiment recorded 599 samples. Raw measurements produced an RMSE of 1.199, while the alpha-beta estimate produced an RMSE of 1.430 in simulation units. This result applies only to that configuration and demonstrates why smoothing is not automatically an improvement.</p>
+            <p>The updated RadarLab has been observed running with multiple antenna, waveform, and observation-mode configurations. These demonstrations establish visible runtime behavior, not independent validation of physical accuracy. Broader benchmark reproduction, numerical verification, and integration testing remain ongoing.</p>
+        </section>
+        <section>
+            <h2>Future Development</h2>
+            <p>Continue developing quantitative educational physics experiments, refine the documentation of model assumptions, reproduce benchmark results, verify data flow and coordinate conventions, and improve shared application infrastructure. Distinguish planned capabilities from implemented and tested features.</p>
+        </section>
+        <section>
+            <h2>Project Gallery</h2>
+            <div class="gallery">
+                <!-- Add additional screenshots here when available. -->
+            </div>
+            <p class="section-description">Future screenshots will document RadarLab, Signal Analysis, Reflectivity Analysis, EstimationLab, and the numerical benchmark results. The existing demonstration depicts an earlier stage of the project.</p>
+        </section>
+        <section>
+            <h2>Source Code</h2>
+            <div class="contact-links">
+                <a href="https://github.com/Grisbloo/Integrated-Systems-Simulation-Laboratory" target="_blank" rel="noopener noreferrer">View GitHub Repository ↗</a>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Engineering Portfolio | 2026</p>
+    </footer>
+    <script src="/lightbox.js" defer></script>
+</body>
+</html>
